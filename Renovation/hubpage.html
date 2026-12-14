@@ -374,21 +374,20 @@ html[data-lang="my"] .section-head p{line-height:1.85;}
 /* Visual container — fills its grid cell, centers the image, keeps
    rounded corners + soft shadow. No fixed aspect-ratio is forced,
    so the source artwork is never cropped or letterboxed. */
-.svc-block__visual{
-  position:relative;
-  border-radius:24px;
-  overflow:hidden;
-  background:rgba(255,255,255,0.72);
-  border:1px solid rgba(148,163,184,0.20);
-  box-shadow:0 20px 50px rgba(15,23,42,0.08);
-  line-height:0;
-  /* Stretch to match the content column's height on wide screens */
-  align-self:stretch;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:0;
+ border: 1px solid rgba(148,163,184,0.20);
+  box-shadow: 0 20px 50px rgba(15,23,42,0.08);
+  line-height: 0;
+
+  /* 👇 THE FIX */
+  align-self: start;      /* was: stretch — no longer inherits text column height */
+  display: block;         /* was: flex — no need to center a full-width image */
+  height: auto;           /* explicitly content-driven */
+  min-height: 0;
+  max-height: none;       /* guard against any inherited max-height */
+  padding: 0;             /* ensure no stray vertical padding */
 }
+
+   
 .svc-block__visual img{
   width:100%;
   height:auto;
