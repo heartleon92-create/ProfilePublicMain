@@ -6,763 +6,245 @@
 <title>Profile Craft — Digital Solutions for Profiles &amp; Businesses</title>
 <meta name="description" content="Profile Craft builds professional profile websites, business websites and custom POS / business management systems designed around your requirements." />
 <meta name="theme-color" content="#0F172A" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Profile Craft" />
-<meta property="og:title" content="Profile Craft — Digital Solutions for Profiles &amp; Businesses" />
-<meta property="og:description" content="Professional profile websites, business websites and custom business management systems, built around your requirements." />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="my_MM" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Cpath d='M11 22V10h5.2a3.6 3.6 0 0 1 0 7.2H14' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='2.4' fill='%231D4ED8'/%3E%3C/svg%3E" />
 
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:      { DEFAULT:'#0F172A', 2:'#1E293B' },
+          body:     { DEFAULT:'#334155', 2:'#1E293B' },
+          muted:    { DEFAULT:'#475569', 2:'#5B6B82' },
+          brand:    { DEFAULT:'#1D4ED8', ink:'#143A9E', soft:'#EFF6FF', soft2:'#DBEAFE' },
+          accent:   { DEFAULT:'#0E9F6E', soft:'#ECFDF5' },
+          paper:    { DEFAULT:'#FFFFFF', 2:'#F8FAFC', 3:'#F1F5F9', blue:'#F5F8FF' },
+          line:     { DEFAULT:'#E2E8F0', 2:'#CBD5E1' },
+        },
+        fontFamily: {
+          sans: ['"Inter"','"Noto Sans Myanmar"','"Padauk"','"Myanmar Text"','-apple-system','BlinkMacSystemFont','"Segoe UI"','Roboto','"Helvetica Neue"','Arial','sans-serif'],
+        },
+        boxShadow: {
+          's1': '0 1px 2px rgba(15,23,42,.06)',
+          's2': '0 4px 14px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.05)',
+          's3': '0 20px 50px -12px rgba(15,23,42,.14),0 8px 20px -8px rgba(15,23,42,.08)',
+          'brand': '0 10px 30px -10px rgba(29,78,216,.35)',
+        },
+        maxWidth: { container: '1240px' },
+        borderRadius: { DEFAULT:'12px', sm:'8px', lg:'16px' },
+      }
+    }
+  }
+</script>
+
 <style>
-/* =========================================================
-   Profile Craft — Corporate Business Hub  (Rev. 7 — CSS-only)
-   Visual / readability pass:
-   - Balanced 45/55 text-to-visual grid (enlarged service images)
-   - Consistent type hierarchy via existing tokens
-   - Cleaner spacing, heading rhythm, and Myanmar line-heights
-   ========================================================= */
-
-:root{
-  /* ---- Palette (unchanged brand) ---- */
-  --ink:#0F172A; --ink-2:#1E293B; --body:#334155; --body-2:#1E293B;
-  --muted:#475569; --muted-2:#5B6B82;
-  --brand:#1D4ED8; --brand-ink:#143A9E;
-  --brand-soft:#EFF6FF; --brand-soft-2:#DBEAFE;
-  --accent:#0E9F6E; --accent-soft:#ECFDF5;
-  --paper:#FFFFFF; --paper-2:#F8FAFC; --paper-3:#F1F5F9; --paper-blue:#F5F8FF;
-  --line:#E2E8F0; --line-2:#CBD5E1;
-  --glass-bg:rgba(255,255,255,.72);
-  --glass-border:rgba(226,232,240,.9);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.75);
-
-  /* ---- Font stack (local Myanmar fonts preferred) ---- */
-  --font:"Inter","Noto Sans Myanmar","Padauk","Myanmar Text",
-         -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
-         "Helvetica Neue",Arial,sans-serif;
-
-  /* ---- Semantic typography tokens ---- */
-  --fs-body:1.0625rem;        /* 17px desktop body */
-  --fs-body-sm:1rem;          /* 16px mobile body */
-  --fs-lead:1.1875rem;        /* 19px lead paragraph */
-  --fs-section-lead:1.125rem; /* 18px section intro */
-  --fs-card-title:1.0625rem;  /* 17px card heading */
-  --fs-support:0.9375rem;     /* 15px supporting text */
-  --fs-small:0.875rem;        /* 14px small labels */
-  --fs-eyebrow:0.875rem;      /* 14px eyebrow labels */
-  --fs-chip:0.875rem;         /* 14px chips */
-  --fs-meta:0.8125rem;        /* 13px card CTA meta */
-
-  --lh-body:1.7;
-  --lh-body-my:1.85;
-  --lh-heading:1.2;
-  --lh-heading-my:1.5;
-  --lh-support:1.65;
-
-  --text-body:var(--body);
-  --text-muted:var(--muted);
-  --text-strong:var(--ink);
-
-  /* ---- Legacy numeric scale ---- */
-  --fs-12:.75rem; --fs-13:.8125rem; --fs-14:.875rem; --fs-15:.9375rem;
-  --fs-16:1rem; --fs-17:1.0625rem; --fs-18:1.125rem; --fs-20:1.25rem;
-  --fs-24:1.5rem; --fs-28:1.75rem; --fs-32:2rem;
-  --fs-40:2.5rem; --fs-52:3.25rem; --fs-64:4rem;
-
-  /* ---- Spacing scale ---- */
-  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
-  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
-
-  --container:1240px;
-  --radius:12px; --radius-sm:8px; --radius-lg:16px; --hdr-h:70px;
-  --sh-1:0 1px 2px rgba(15,23,42,.06);
-  --sh-2:0 4px 14px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.05);
-  --sh-3:0 20px 50px -12px rgba(15,23,42,.14),0 8px 20px -8px rgba(15,23,42,.08);
-  --sh-brand:0 10px 30px -10px rgba(29,78,216,.35);
-}
-
-*,*::before,*::after{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-body{
-  margin:0;
-  font-family:var(--font);
-  font-size:var(--fs-body);          /* 17px desktop */
-  line-height:var(--lh-body);
-  color:var(--text-body);
-  background:var(--paper);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-@media (max-width:640px){
-  body{font-size:var(--fs-body-sm);}  /* 16px mobile */
-}
-img,svg{max-width:100%;display:block;}
-a{color:var(--brand);text-decoration:none;transition:color .15s;}
-a:hover{color:var(--brand-ink);}
-
-h1,h2,h3,h4{
-  color:var(--ink);
-  margin:0 0 var(--s-4);
-  font-weight:700;
-  line-height:var(--lh-heading);
-  letter-spacing:-.022em;
-  text-wrap:balance;
-  overflow-wrap:break-word;
-}
-h1{font-size:clamp(2.15rem,4.6vw,var(--fs-64));letter-spacing:-.035em;line-height:1.08;}
-h2{font-size:clamp(1.65rem,3.2vw,var(--fs-40));letter-spacing:-.028em;line-height:1.2;}
-h3{font-size:var(--fs-28);line-height:1.25;}
-h4{font-size:var(--fs-18);line-height:1.35;}
-
-/* Paragraphs inherit body size for consistent scaling */
-p{margin:0 0 var(--s-4);color:var(--text-body);text-wrap:pretty;}
-ul{margin:0 0 var(--s-4);padding-left:1.15rem;}
-li{margin-bottom:var(--s-2);color:var(--text-body);}
-strong,b{color:var(--ink);font-weight:600;}
-
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:var(--radius-sm);}
-
-/* Myanmar line-heights — generous for stacked diacritics */
-html[data-lang="my"] body{line-height:var(--lh-body-my);}
-html[data-lang="my"] h1,
-html[data-lang="my"] h2,
-html[data-lang="my"] h3,
-html[data-lang="my"] h4{line-height:var(--lh-heading-my);letter-spacing:0;}
-html[data-lang="my"] .section-head p{line-height:1.85;}
-
-.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--s-5);}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
-.skip-link{position:absolute;left:var(--s-4);top:-100px;z-index:1000;
-  background:var(--ink);color:#fff;padding:var(--s-3) var(--s-4);
-  border-radius:var(--radius-sm);transition:top .15s;}
-.skip-link:focus{top:var(--s-4);color:#fff;}
-
-/* Eyebrow — category / kicker label */
-.eyebrow{
-  display:inline-flex;align-items:center;gap:.6rem;
-  font-size:var(--fs-eyebrow);
-  font-weight:700;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--brand);
-  margin-bottom:var(--s-3);
-  line-height:1.4;
-}
-.eyebrow::before{content:"";display:inline-block;width:20px;height:2px;
- background: radial-gradient(900px 420px at 12% -10%, rgba(37, 99, 235, .42), transparent 62%), radial-gradient(760px 420px at 92% 108%, rgba(127, 166, 255, .24), transparent 60%), linear-gradient(155deg, #0a1730 0%, #122a54 55%, #0d1f42 100%);;border-radius:2px;}
-
-.section{padding-block:var(--s-9);position:relative;
-  background:linear-gradient(180deg,#FFFFFF 0%,#FAFBFC 100%);}
-.section--alt{background:linear-gradient(180deg,#F5F7FA 0%,#EEF2F7 100%);}
-.section--blue{background:linear-gradient(180deg,#F5F8FF 0%,#EFF4FF 100%);}
-.section-head{max-width:780px;margin-bottom:var(--s-7);}
-.section-head--center{margin-inline:auto;text-align:center;}
-.section-head--center .eyebrow::before{display:none;}
-.section-head p{color:var(--text-body);font-size:var(--fs-section-lead);
-  margin:0;line-height:1.75;}
-
-/* ---- Buttons ---- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  font:inherit;font-size:var(--fs-support);font-weight:600;
-  padding:.75rem 1.25rem;border-radius:var(--radius-sm);
-  border:1px solid transparent;cursor:pointer;line-height:1.2;
-  transition:background-color .18s ease, color .18s ease,
-             border-color .18s ease, box-shadow .18s ease, transform .18s ease;
-  white-space:nowrap;text-decoration:none;}
-.btn--primary{background:var(--brand);color:#fff;box-shadow:var(--sh-1);}
-.btn--primary:hover{background:var(--brand-ink);color:#fff;box-shadow:var(--sh-brand);}
-.btn--ghost{background:rgba(255,255,255,.85);color:var(--ink);border-color:var(--line-2);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-.btn--ghost:hover{border-color:var(--ink);color:var(--ink);background:#fff;}
-.btn--outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.28);}
-.btn--outline:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06);}
-.btn--lg{padding:.95rem 1.5rem;font-size:var(--fs-body);}
-.btn--read{background:rgba(255,255,255,.85);color:var(--brand);border-color:var(--line-2);
-  padding:.8rem 1.3rem;font-size:var(--fs-support);font-weight:600;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-.btn--read:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink);}
-.btn .arw{transition:transform .18s ease;display:inline-block;}
-.btn:hover .arw{transform:translateX(4px);}
-
-/* ---- Header ---- */
-.hdr{position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(14px);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);
-  border-bottom:1px solid var(--line);}
-.hdr__inner{display:flex;align-items:center;gap:var(--s-5);height:var(--hdr-h);}
-.brand{display:flex;align-items:center;gap:.65rem;color:var(--ink);flex:0 0 auto;}
-.brand:hover{color:var(--ink);}
-.brand__mark,
-.logo-img{width:32px;height:32px;flex:0 0 auto;}
-.logo-img{object-fit:contain;display:block;}
-.brand__name{font-weight:800;font-size:var(--fs-18);letter-spacing:-.025em;color:var(--ink);}
-.brand__name span{color:var(--brand);}
-
-.nav{margin-left:auto;}
-.nav__list{display:flex;align-items:center;gap:var(--s-5);list-style:none;margin:0;padding:0;}
-.nav__list li{margin:0;}
-.nav__link{color:var(--ink-2);font-size:var(--fs-support);font-weight:500;
-  position:relative;padding:.25rem 0;}
-.nav__link:hover{color:var(--brand);}
-.hdr__actions{display:flex;align-items:center;gap:var(--s-3);}
-
-.lang{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--radius-sm);
-  overflow:hidden;background:rgba(255,255,255,.85);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-.lang button{font:inherit;font-size:var(--fs-small);font-weight:600;
-  padding:.4rem .65rem;border:0;background:transparent;color:var(--muted);
-  cursor:pointer;line-height:1;}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;}
-
-.burger{display:none;width:42px;height:42px;border:1px solid var(--line-2);
-  background:rgba(255,255,255,.85);border-radius:var(--radius-sm);align-items:center;
-  justify-content:center;cursor:pointer;}
-.burger span,
-.burger span::before,
-.burger span::after{content:"";display:block;width:18px;height:2px;
-  background:var(--ink);border-radius:2px;position:relative;}
-.burger span::before{position:absolute;top:-6px;}
-.burger span::after{position:absolute;top:6px;}
-
-/* =========================================================
-   HERO — FULL-BLEED BANNER
-   ========================================================= */
-.hero{
-  position:relative;
-  background:linear-gradient(180deg,#FFFFFF 0%,#F5F8FF 100%);
-  border-bottom:1px solid var(--line);
-  padding-block:0 var(--s-8);
-  overflow:hidden;
-}
-.hero-banner{
-  position:relative;width:100%;
-  background:var(--paper-3);line-height:0;overflow:hidden;
-}
-.hero-banner img{display:block;width:100%;height:auto;max-width:100%;}
-.hero-services{
-  position:relative;z-index:2;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:var(--s-4);
-  width:min(1170px, calc(100% - 40px));
-  margin:-80px auto 0;
-}
-
-.service-card{
-  display:flex;align-items:flex-start;gap:.8rem;
-  padding:1.15rem 1.25rem;
-  background:rgba(255,255,255,.9);
-  backdrop-filter:blur(18px) saturate(180%);
-  -webkit-backdrop-filter:blur(18px) saturate(180%);
-  border:1px solid rgba(226,232,240,.95);
-  border-radius:16px;color:var(--ink);text-decoration:none;
-  box-shadow:
-    0 18px 40px -18px rgba(15,23,42,.30),
-    0 4px 10px rgba(15,23,42,.05),
-    inset 0 1px 0 rgba(255,255,255,.9);
-  transition:transform .22s ease, box-shadow .22s ease,
-             border-color .22s ease, background-color .22s ease;
-}
-.service-card:hover,
-.service-card:focus-visible{
-  color:var(--ink);
-  background:rgba(255,255,255,.98);
-  border-color:var(--brand);
-  transform:translateY(-6px);
-  box-shadow:
-    0 30px 56px -22px rgba(29,78,216,.32),
-    0 8px 18px -8px rgba(15,23,42,.12),
-    inset 0 1px 0 rgba(255,255,255,1);
-}
-.service-card:focus-visible{outline:3px solid var(--brand);outline-offset:3px;}
-
-.service-card__ico{
-  flex:0 0 auto;width:38px;height:38px;border-radius:10px;
-  display:grid;place-items:center;
-  background:rgba(29,78,216,.10);color:var(--brand);
-  transition:background-color .22s ease, transform .22s ease;
-}
-.service-card__ico svg{width:19px;height:19px;}
-.service-card--b .service-card__ico{background:rgba(217,119,6,.12);color:#B45309;}
-.service-card--c .service-card__ico{background:rgba(14,159,110,.12);color:var(--accent);}
-.service-card:hover .service-card__ico{transform:scale(1.06);}
-
-.service-card__body{display:flex;flex-direction:column;gap:.25rem;min-width:0;}
-.service-card__title{
-  font-size:var(--fs-card-title);font-weight:700;color:var(--brand);
-  letter-spacing:-.012em;line-height:1.35;
-}
-.service-card__desc{
-  font-size:var(--fs-small);font-weight:500;color:var(--text-body);
-  line-height:1.55;
-}
-.service-card__cta{
-  display:inline-flex;align-items:center;gap:.3rem;margin-top:.55rem;
-  font-size:var(--fs-meta);font-weight:700;letter-spacing:.02em;
-  color:var(--muted);transition:color .22s ease;
-}
-.service-card__cta .arw{display:inline-block;transition:transform .22s ease;}
-.service-card:hover .service-card__cta{color:var(--brand);}
-.service-card:hover .service-card__cta .arw{transform:translateX(4px);}
-
-@media (max-width:1100px){
-  .hero-services{width:min(940px, calc(100% - 32px));margin-top:-56px;gap:var(--s-3);}
-  .service-card{padding:.95rem 1.1rem;gap:.7rem;}
-}
-@media (max-width:900px){
-  .hero{padding-block:0 var(--s-7);}
-  .hero-services{
-    grid-template-columns:1fr;
-    width:min(540px, calc(100% - 32px));
-    margin-top:var(--s-5);gap:var(--s-3);
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  /* Myanmar line-height overrides */
+  html[data-lang="my"] body { line-height:1.85; }
+  html[data-lang="my"] h1, html[data-lang="my"] h2,
+  html[data-lang="my"] h3, html[data-lang="my"] h4 { line-height:1.5; letter-spacing:0; }
+  /* Reveal animation */
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.is-in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.001ms !important; transition-duration:.001ms !important; }
+    html { scroll-behavior:auto; }
+    .reveal { opacity:1; transform:none; }
   }
-  .service-card{padding:1.05rem 1.15rem;}
+  /* FAQ marker hide */
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-size:1.5rem; color:#1D4ED8; font-weight:400; transition:transform .18s; flex:0 0 auto; line-height:1; }
+  .faq details[open] summary::after { content:"−"; }
+  /* Eyebrow dash */
+  .eyebrow::before { content:""; display:inline-block; width:20px; height:2px; background:#1D4ED8; border-radius:2px; }
+  .section-head--center .eyebrow::before { display:none; }
+  .svc-block__eyebrow::before { content:""; width:26px; height:2px; background:#1D4ED8; border-radius:2px; flex:0 0 auto; }
+  .svc-block--sys .svc-block__eyebrow::before { background:#0E9F6E; }
+  /* Tech selector radio */
+  .tech-radio:checked + .tech-label { background:#1D4ED8; color:#fff; border-color:#1D4ED8; }
+  .tech-panel { display:none; }
+  #tech-panel-html:checked ~ .tech-panels #panel-html,
+  #tech-panel-css:checked ~ .tech-panels #panel-css,
+  #tech-panel-js:checked ~ .tech-panels #panel-js,
+  #tech-panel-php:checked ~ .tech-panels #panel-php,
+  #tech-panel-sql:checked ~ .tech-panels #panel-sql,
+  #tech-panel-cloud:checked ~ .tech-panels #panel-cloud { display:block; }
+  /* Burger icon */
+  .burger span, .burger span::before, .burger span::after { content:""; display:block; width:18px; height:2px; background:#0F172A; border-radius:2px; position:relative; }
+  .burger span::before { position:absolute; top:-6px; }
+  .burger span::after { position:absolute; top:6px; }
+  /* Intro check icon */
+  .intro-check::before { content:""; flex:0 0 auto; width:18px; height:18px; margin-top:.28em; border-radius:5px; background:#EFF6FF; border:1px solid #1D4ED8; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:center; background-size:12px; }
+  /* Bullet dot */
+  .cap-li::before { content:""; flex:0 0 auto; width:6px; height:6px; margin-top:.72em; border-radius:50%; background:#1D4ED8; }
+  .svc-block--sys .cap-li::before { background:#0E9F6E; }
+  /* Deploy bullet */
+  .deploy-li::before { content:""; flex:0 0 auto; width:6px; height:6px; margin-top:.6em; border-radius:50%; background:#1D4ED8; }
+  /* Steps line */
+  .steps-line::before { content:""; position:absolute; left:22px; right:22px; top:20px; height:2px; background:#DBEAFE; z-index:0; }
+  @media (max-width:1100px) { .steps-line::before { display:none; } }
+  /* Hero overlap */
+  @media (max-width:900px) { .hero-services { margin-top:1.5rem !important; } }
+  @media (max-width:1100px) { .hero-services { margin-top:-3.5rem !important; } }
+
+
+
+
+
+/* ===== Tech Selector — 4 horizontal groups, 2-col cards ===== */
+.tech-group {
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(226,232,240,.9);
+  border-radius: 16px;
+  padding: 1rem;                       /* compact */
+  box-shadow: 0 1px 2px rgba(15,23,42,.06);
+  display: flex;
+  flex-direction: column;
+}
+.tech-group__head {
+  display: flex; align-items: center; gap: .6rem;
+  margin-bottom: .75rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+.tech-group__ico {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  background: #EFF6FF; color: #1D4ED8;
+  flex: 0 0 auto;
+}
+.tech-group__ico svg { width: 17px; height: 17px; }
+.tech-group[data-cat="backend"] .tech-group__ico { background:#FEF3C7; color:#B45309; }
+.tech-group[data-cat="database"] .tech-group__ico { background:#ECFDF5; color:#0E9F6E; }
+.tech-group[data-cat="hosting"] .tech-group__ico { background:#F1F5F9; color:#334155; }
+.tech-group__title {
+  font-size: 0.9375rem; font-weight: 700; color: #0F172A; margin: 0;
+  letter-spacing: -.01em; line-height: 1.2;
+}
+.tech-group__sub {
+  font-size: 0.75rem; color: #64748B; margin: 2px 0 0;
+  line-height: 1.3;
 }
 
-/* ---------- Capabilities strip (kept, currently disabled in HTML) ---------- */
-.strip{background:var(--ink);color:#CBD5E1;position:relative;overflow:hidden;}
-.strip::before{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size:80px 100%;pointer-events:none;}
-.strip__inner{position:relative;display:grid;grid-template-columns:repeat(4,1fr);
-  gap:0;padding-block:var(--s-5);}
-.strip__item{padding:0 var(--s-5);border-left:1px solid rgba(255,255,255,.12);
-  display:flex;align-items:center;gap:.75rem;
-  font-size:var(--fs-support);font-weight:500;color:#E2E8F0;}
-.strip__item:first-child{border-left:0;padding-left:0;}
-.strip__dot{width:8px;height:8px;border-radius:50%;background:var(--brand);
-  flex:0 0 auto;box-shadow:0 0 0 3px rgba(29,78,216,.25);}
-
-/* ---------- Intro ---------- */
-.intro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-  gap:var(--s-8);align-items:start;}
-.intro__lead{font-size:var(--fs-lead);color:var(--ink-2);line-height:1.65;
-  margin-bottom:var(--s-5);font-weight:500;}
-.intro__body{color:var(--text-body);}
-.intro__points{list-style:none;margin:var(--s-5) 0 0;padding:0;
-  display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3) var(--s-5);}
-.intro__points li{display:flex;gap:.75rem;align-items:flex-start;
-  font-size:var(--fs-support);color:var(--ink-2);font-weight:500;}
-.intro__points li::before{content:"";flex:0 0 auto;width:18px;height:18px;
-  margin-top:.28em;border-radius:5px;background:var(--brand-soft);
-  border:1px solid var(--brand);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:center;background-size:12px;}
-
-/* =========================================================
-   SERVICE BLOCKS
-   Balanced 45 / 55 layout — enlarged visuals
-   ========================================================= */
-.svc-block{
-  display:grid;
-  /* Text 45%  ·  Visual 55%  (previously 50 / 50) */
-  grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
-  /* Slightly tighter gap so the visual column gains real width */
-  gap:clamp(28px, 4.5vw, 64px);
-  align-items:center;
-  padding-block:96px;
-  position:relative;
+/* ---- Cards: 2-col grid, compact ---- */
+.tech-card {
+  cursor: pointer;
+  transition: all .22s ease;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: .55rem .6rem;               /* compact */
+  display: flex; align-items: center; gap: .5rem;
+  text-align: left;
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04);
 }
-/* Reverse rows: visual moves to the left, so flip the ratios */
-.svc-block--reverse{
-  grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr);
+.tech-card:hover {
+  transform: translateY(-2px);
+  border-color: #1D4ED8;
+  box-shadow: 0 8px 18px -8px rgba(29,78,216,.28);
 }
-.svc-block + .svc-block{border-top:1px solid var(--line);}
-.svc-block:first-of-type{padding-top:var(--s-4);}
-.svc-block:last-of-type{padding-bottom:var(--s-4);}
-
-/* Visual container — fills its grid cell, centers the image, keeps
-   rounded corners + soft shadow. No fixed aspect-ratio is forced,
-   so the source artwork is never cropped or letterboxed. */
- border: 1px solid rgba(148,163,184,0.20);
-  box-shadow: 0 20px 50px rgba(15,23,42,0.08);
-  line-height: 0;
-
-  /* 👇 THE FIX */
-  align-self: start;      /* was: stretch — no longer inherits text column height */
-  display: block;         /* was: flex — no need to center a full-width image */
-  height: auto;           /* explicitly content-driven */
-  min-height: 0;
-  max-height: none;       /* guard against any inherited max-height */
-  padding: 0;             /* ensure no stray vertical padding */
+.tech-card.is-active {
+  border-color: #1D4ED8;
+  box-shadow: 0 0 0 3px #EFF6FF, 0 8px 18px -8px rgba(29,78,216,.32);
+  transform: translateY(-2px);
+}
+.tech-card.is-active .tech-ico {
+  background: #1D4ED8;
+  transform: scale(1.06);
+}
+.tech-card.is-active .tech-ico img {
+  filter: brightness(0) invert(1);
 }
 
-   
-.svc-block__visual img{
-  width:100%;
-  height:auto;
-  max-width:100%;
-  display:block;
-  /* object-fit:contain was a no-op with height:auto — removed. */
-}
-.svc-block--reverse .svc-block__visual{order:-1;}
+/* category-specific active colors */
+.tech-group[data-cat="backend"] .tech-card.is-active { border-color:#B45309; box-shadow:0 0 0 3px #FEF3C7,0 8px 18px -8px rgba(180,83,9,.28); }
+.tech-group[data-cat="backend"] .tech-card.is-active .tech-ico { background:#B45309; }
+.tech-group[data-cat="database"] .tech-card.is-active { border-color:#0E9F6E; box-shadow:0 0 0 3px #ECFDF5,0 8px 18px -8px rgba(14,159,110,.28); }
+.tech-group[data-cat="database"] .tech-card.is-active .tech-ico { background:#0E9F6E; }
+.tech-group[data-cat="hosting"] .tech-card.is-active { border-color:#334155; box-shadow:0 0 0 3px #F1F5F9,0 8px 18px -8px rgba(51,65,85,.28); }
+.tech-group[data-cat="hosting"] .tech-card.is-active .tech-ico { background:#334155; }
 
-/* Eyebrow — secondary category label */
-.svc-block__eyebrow{
-  display:inline-flex;align-items:center;gap:.65rem;
-  font-size:var(--fs-eyebrow);
-  font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--brand);margin-bottom:var(--s-4);line-height:1.5;
+.tech-ico {
+  width: 28px; height: 28px;           /* compact */
+  border-radius: 8px;
+  display: grid; place-items: center;
+  background: #F1F5F9;
+  flex: 0 0 auto;
+  transition: all .22s ease;
 }
-.svc-block__eyebrow::before{
-  content:"";width:26px;height:2px;background:var(--brand);
-  border-radius:2px;flex:0 0 auto;
+.tech-ico img {
+  width: 16px; height: 16px;
+  object-fit: contain;
+  transition: filter .22s ease;
 }
-.svc-block--sys .svc-block__eyebrow{color:var(--accent);}
-.svc-block--sys .svc-block__eyebrow::before{background:var(--accent);}
-
-/* Service heading — the dominant element */
-.svc-block h3{
-  font-size:clamp(30px, 3vw, 44px);
-  line-height:1.15;
-  font-weight:800;
-  color:#0F172A;
-  letter-spacing:-.025em;
-  margin-bottom:var(--s-5);
-  text-wrap:balance;
+.tech-card__name {
+  font-size: 0.8125rem;                /* 13px */
+  font-weight: 700; color: #0F172A;
+  line-height: 1.25; display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-html[data-lang="my"] .svc-block h3{
-  line-height:1.45;
-  font-size:clamp(24px, 3vw, 36px);
-}
-
-/* Lead paragraph */
-.svc-block__lead{
-  font-size:var(--fs-section-lead);
-  color:var(--text-body);
-  margin-bottom:var(--s-5);
-  max-width:56ch;
-  line-height:1.75;
-}
-html[data-lang="my"] .svc-block__lead{line-height:1.85;}
-
-/* Feature bullets */
-.svc-block__caps{
-  list-style:none;margin:0 0 var(--s-5);padding:0;
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:.75rem var(--s-5);
-}
-.svc-block__caps li{
-  display:flex;gap:.65rem;align-items:flex-start;
-  font-size:var(--fs-body);color:var(--text-body);
-  font-weight:500;padding:.4rem 0;line-height:1.65;
-}
-.svc-block__caps li::before{
-  content:"";flex:0 0 auto;width:6px;height:6px;
-  margin-top:.72em;border-radius:50%;background:var(--brand);
-}
-.svc-block--sys .svc-block__caps li::before{background:var(--accent);}
-
-/* Technology chips */
-.svc-block__meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--s-5);}
-.svc-block__meta span{
-  font-size:var(--fs-small);font-weight:600;
-  color:var(--brand-ink);
-  background:rgba(29,78,216,0.08);
-  border:1px solid rgba(29,78,216,0.14);
-  border-radius:8px;padding:.4rem .8rem;line-height:1.4;
-}
-.svc-block--sys .svc-block__meta span{
-  color:#065F46;
-  background:rgba(16,185,129,0.08);
-  border-color:rgba(16,185,129,0.18);
+.tech-card__role {
+  font-size: 0.6875rem;                /* 11px */
+  color: #64748B; font-weight: 500;
+  line-height: 1.25; display: block; margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Footer row */
-.svc-block__foot{
-  display:flex;flex-wrap:wrap;gap:var(--s-4);
-  align-items:center;justify-content:space-between;
-}
-.svc-block__foot > span{
-  font-size:var(--fs-support);
-  color:var(--muted);
-  font-weight:500;line-height:1.6;
+.tech-panel { display: none; }
+.tech-panel.is-active { display: block; animation: techFade .3s ease; }
+@keyframes techFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
 }
 
-/* POS callout */
-.callout{
-  background:rgba(236,253,245,.85);
-  border:1px solid rgba(16,185,129,0.20);
-  border-radius:var(--radius);
-  padding:var(--s-4) var(--s-5);
-  margin-bottom:var(--s-5);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-.callout__label{
-  font-size:var(--fs-small);font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent);margin:0 0 .4rem;
-}
-.callout p{margin:0;font-size:var(--fs-body);color:var(--text-body);line-height:1.7;}
-.callout strong{color:var(--ink);}
-
-/* ---------- Why / Steps / Tech / Deploy / FAQ / CTA ---------- */
-.why{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);}
-.why__panel{display:grid;grid-template-columns:44px 1fr;gap:var(--s-5);
-  padding:var(--s-6);background:var(--glass-bg);
-  backdrop-filter:blur(16px) saturate(160%);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  border:1px solid var(--glass-border);border-radius:var(--radius);
-  box-shadow:var(--sh-1),var(--glass-hi);
-  transition:border-color .18s, box-shadow .18s, transform .18s;}
-.why__panel:hover{border-color:var(--line-2);box-shadow:var(--sh-2),var(--glass-hi);transform:translateY(-2px);}
-.why__panel--wide{grid-column:1 / -1;}
-.why__ico{width:44px;height:44px;border-radius:10px;
-  display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);}
-.why__panel--wide .why__ico{background:var(--accent-soft);color:var(--accent);}
-.why__ico svg{width:22px;height:22px;}
-.why__panel h3{font-size:var(--fs-card-title);margin-bottom:.35rem;}
-.why__panel p{margin:0;font-size:var(--fs-body);color:var(--text-body);line-height:1.7;}
-
-.steps{list-style:none;margin:0;padding:0;
-  display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s-4);position:relative;}
-.steps::before{content:"";position:absolute;left:22px;right:22px;top:20px;height:2px;
-  background:linear-gradient(to right,var(--brand-soft-2), var(--brand-soft-2));z-index:0;}
-.step{position:relative;z-index:1;background:var(--glass-bg);
-  backdrop-filter:blur(14px) saturate(160%);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  border:1px solid var(--glass-border);border-radius:var(--radius);
-  padding:var(--s-5) var(--s-4);box-shadow:var(--sh-1),var(--glass-hi);}
-.step__num{width:40px;height:40px;border-radius:50%;
-  display:grid;place-items:center;background:var(--brand);color:#fff;
-  font-size:var(--fs-small);font-weight:800;letter-spacing:.02em;
-  box-shadow:0 0 0 4px #fff;margin-bottom:var(--s-4);}
-.step h3{font-size:var(--fs-card-title);margin-bottom:.3rem;}
-.step p{font-size:var(--fs-support);color:var(--text-body);margin:0;line-height:1.65;}
-
-.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5);}
-.tech-cat{background:var(--glass-bg);
-  backdrop-filter:blur(16px) saturate(160%);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  border:1px solid var(--glass-border);border-radius:var(--radius);
-  padding:var(--s-6);box-shadow:var(--sh-1),var(--glass-hi);
-  transition:border-color .18s, box-shadow .18s, transform .18s;}
-.tech-cat:hover{border-color:var(--line-2);box-shadow:var(--sh-2),var(--glass-hi);transform:translateY(-2px);}
-.tech-cat__icon{width:40px;height:40px;border-radius:10px;
-  display:grid;place-items:center;background:var(--paper-3);color:var(--ink-2);
-  margin-bottom:var(--s-4);}
-.tech-cat__icon svg{width:20px;height:20px;}
-.tech-cat h3{font-size:var(--fs-card-title);margin-bottom:var(--s-3);color:var(--ink);}
-.tech-chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0;}
-.tech-chips li{margin:0;font-size:var(--fs-chip);font-weight:600;
-  color:var(--ink-2);background:rgba(255,255,255,.85);border:1px solid var(--line-2);
-  border-radius:6px;padding:.35rem .65rem;}
-
-.deploy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5);}
-.deploy{background:var(--glass-bg);
-  backdrop-filter:blur(16px) saturate(160%);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  border:1px solid var(--glass-border);border-radius:var(--radius);
-  padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-3);
-  box-shadow:var(--sh-1),var(--glass-hi);
-  transition:border-color .18s, box-shadow .18s, transform .18s;}
-.deploy:hover{transform:translateY(-2px);box-shadow:var(--sh-2),var(--glass-hi);}
-.deploy--feature{border-color:var(--brand);
-  box-shadow:0 0 0 3px var(--brand-soft),var(--sh-2),var(--glass-hi);}
-.deploy__label{font-size:var(--fs-meta);font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);}
-.deploy--feature .deploy__label{color:var(--brand);}
-.deploy h3{font-size:var(--fs-20);margin-bottom:var(--s-1);}
-.deploy p{font-size:var(--fs-support);color:var(--text-body);margin:0;line-height:1.7;}
-.deploy ul{list-style:none;margin:var(--s-3) 0 0;padding:0;}
-.deploy ul li{font-size:var(--fs-support);color:var(--ink-2);
-  padding:.5rem 0;border-top:1px solid var(--line);display:flex;gap:.5rem;line-height:1.65;}
-.deploy ul li::before{content:"";flex:0 0 auto;width:6px;height:6px;
-  margin-top:.6em;border-radius:50%;background:var(--brand);}
-.deploy ul li:first-child{border-top:0;padding-top:0;}
-.deploy ul li:last-child{padding-bottom:0;}
-
-.disclaimer{margin-top:var(--s-6);padding:var(--s-5);
-  background:rgba(245,248,255,.9);border:1px solid var(--brand-soft-2);
-  border-radius:var(--radius);color:var(--text-body);font-size:var(--fs-support);
-  line-height:1.75;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-.disclaimer strong{color:var(--ink);}
-
-.faq{max-width:880px;margin-inline:auto;}
-.faq details{background:var(--glass-bg);
-  backdrop-filter:blur(16px) saturate(160%);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  border:1px solid var(--glass-border);border-radius:var(--radius);
-  margin-bottom:var(--s-3);overflow:hidden;
-  box-shadow:var(--sh-1),var(--glass-hi);
-  transition:border-color .18s, box-shadow .18s;}
-.faq details[open]{border-color:var(--line-2);box-shadow:var(--sh-2),var(--glass-hi);}
-.faq summary{list-style:none;cursor:pointer;padding:var(--s-5) var(--s-6);
-  font-weight:600;color:var(--ink);font-size:var(--fs-body);
-  display:flex;justify-content:space-between;gap:var(--s-4);align-items:center;
-  line-height:1.5;}
-.faq summary::-webkit-details-marker{display:none;}
-.faq summary::after{content:"+";font-size:var(--fs-24);color:var(--brand);
-  font-weight:400;transition:transform .18s;flex:0 0 auto;line-height:1;}
-.faq details[open] summary::after{content:"−";}
-.faq__answer{padding:0 var(--s-6) var(--s-5);color:var(--text-body);
-  font-size:var(--fs-body);margin:0;line-height:1.75;max-width:72ch;}
-
-.cta{background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);color:#CBD5E1;
-  border-radius:var(--radius-lg);padding:var(--s-8);
-  display:grid;grid-template-columns:minmax(0,1fr) auto;
-  gap:var(--s-6);align-items:center;position:relative;overflow:hidden;
-  box-shadow:var(--sh-3);border:1px solid rgba(255,255,255,.06);}
-.cta::before{content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(600px 260px at 100% 0%, rgba(29,78,216,.4), transparent 60%),
-    radial-gradient(400px 200px at 0% 100%, rgba(14,159,110,.22), transparent 60%);
-  pointer-events:none;}
-.cta > *{position:relative;}
-.cta h2{color:#fff;margin-bottom:var(--s-3);}
-.cta p{color:#CBD5E1;margin:0;max-width:56ch;line-height:1.75;font-size:var(--fs-body);}
-.cta__actions{display:flex;flex-wrap:wrap;gap:var(--s-3);}
-.cta .btn--primary{background:#fff;color:var(--ink);
-  box-shadow:0 10px 30px -10px rgba(255,255,255,.35);}
-.cta .btn--primary:hover{background:#F1F5F9;color:var(--ink);}
-
-.ftr{background:#0B1324;color:#B8C4D6;padding-block:var(--s-8) var(--s-6);
-  margin-top:var(--s-9);border-top:1px solid rgba(255,255,255,.06);}
-.ftr a{color:#DCE5F2;transition:color .15s;}
-.ftr a:hover{color:#fff;}
-.ftr__top{display:grid;grid-template-columns:1.6fr repeat(3,1fr);
-  gap:var(--s-6);padding-bottom:var(--s-7);
-  border-bottom:1px solid rgba(255,255,255,.08);}
-.ftr__brand .brand__name{color:#fff;}
-.ftr__brand p{font-size:var(--fs-support);margin:var(--s-4) 0 0;
-  max-width:40ch;color:#B8C4D6;line-height:1.75;}
-.ftr h4{color:#fff;font-size:var(--fs-meta);text-transform:uppercase;
-  letter-spacing:.12em;margin-bottom:var(--s-4);}
-.ftr ul{list-style:none;margin:0;padding:0;}
-.ftr li{margin-bottom:var(--s-2);font-size:var(--fs-support);}
-.ftr__bottom{display:flex;flex-wrap:wrap;gap:var(--s-4);
-  justify-content:space-between;align-items:center;
-  padding-top:var(--s-5);font-size:var(--fs-small);color:#B8C4D6;}
-.ftr__note{font-size:var(--fs-small);color:#94A3B8;margin-top:var(--s-3);
-  max-width:80ch;line-height:1.75;}
-
-.reveal{opacity:0;transform:translateY(16px);
-  transition:opacity .6s ease, transform .6s ease;}
-.reveal.is-in{opacity:1;transform:none;}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-@media (max-width:980px){
-  .nav{position:fixed;inset:var(--hdr-h) 0 auto 0;
-    background:rgba(255,255,255,.96);
-    backdrop-filter:blur(20px) saturate(180%);
-    -webkit-backdrop-filter:blur(20px) saturate(180%);
-    border-bottom:1px solid var(--line);transform:translateY(-120%);
-    transition:transform .22s ease;padding:var(--s-4) var(--s-5) var(--s-5);
-    box-shadow:var(--sh-3);}
-  .nav[data-open="true"]{transform:translateY(0);}
-  .nav__list{flex-direction:column;align-items:stretch;gap:0;}
-  .nav__list li{border-bottom:1px solid var(--line);}
-  .nav__list li:last-child{border-bottom:0;}
-  .nav__link{display:block;padding:var(--s-4) 0;font-size:var(--fs-body);}
-  .burger{display:inline-flex;}
-}
-
-@media (max-width:1100px){
-  .intro{grid-template-columns:1fr;gap:var(--s-6);}
-
-  /* Service blocks stack — image first, then text */
-  .svc-block,
-  .svc-block--reverse{
-    grid-template-columns:1fr;
-    gap:var(--s-6);
-    padding-block:var(--s-7);
-  }
-  .svc-block__visual{order:-1 !important;}
-  .svc-block:first-of-type{padding-top:0;}
-  .svc-block:last-of-type{padding-bottom:0;}
-
-  .why{grid-template-columns:1fr;}
-  .why__panel--wide{grid-column:auto;}
-  .tech-grid{grid-template-columns:repeat(2,1fr);}
-  .deploy-grid{grid-template-columns:1fr;max-width:640px;}
-  .steps{grid-template-columns:repeat(3,1fr);gap:var(--s-4);}
-  .steps::before{display:none;}
-  .strip__inner{grid-template-columns:repeat(2,1fr);gap:var(--s-4) 0;}
-  .strip__item:nth-child(3){border-left:0;padding-left:0;}
-}
-
-@media (max-width:760px){
-  .section{padding-block:var(--s-8);}
-
-  .svc-block,
-  .svc-block--reverse{padding-block:var(--s-6);gap:var(--s-5);}
-  .svc-block__eyebrow{font-size:var(--fs-meta);letter-spacing:.07em;margin-bottom:var(--s-3);}
-  .svc-block h3{font-size:clamp(26px, 6vw, 34px);margin-bottom:var(--s-4);}
-  html[data-lang="my"] .svc-block h3{font-size:clamp(22px, 5.5vw, 30px);}
-  .svc-block__lead{font-size:var(--fs-body);line-height:1.75;}
-  .svc-block__caps{grid-template-columns:1fr;gap:.5rem;}
-  .svc-block__caps li{font-size:var(--fs-support);}
-  .svc-block__meta span{font-size:var(--fs-small);padding:.35rem .7rem;}
-
-  .intro__points{grid-template-columns:1fr;}
-  .tech-grid{grid-template-columns:1fr;}
-  .steps{grid-template-columns:1fr 1fr;}
-  .strip__inner{grid-template-columns:1fr;gap:var(--s-3);}
-  .strip__item{border-left:0;padding-left:0;padding-block:.25rem;}
-  .cta{grid-template-columns:1fr;padding:var(--s-6);}
-  .cta__actions .btn{flex:1 1 auto;}
-  .ftr__top{grid-template-columns:1fr 1fr;}
-  .ftr__brand{grid-column:1 / -1;}
-}
-
-@media (max-width:460px){
-  .container{padding-inline:var(--s-4);}
-  .svc-block__visual{border-radius:18px;}
-  .svc-block__foot{flex-direction:column;align-items:stretch;}
-  .svc-block__foot .btn{width:100%;}
-  .svc-block__eyebrow{font-size:var(--fs-meta);}
-  .svc-block h3{font-size:24px;}
-  html[data-lang="my"] .svc-block h3{font-size:21px;}
-  .svc-block__lead{font-size:var(--fs-body-sm);}
-  .svc-block__caps li{font-size:var(--fs-support);}
-  .ftr__top{grid-template-columns:1fr;}
-  .steps{grid-template-columns:1fr;}
-  .step__num{width:36px;height:36px;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;
-    transition-duration:.001ms !important;}
-  html{scroll-behavior:auto;}
-  .reveal{opacity:1;transform:none;}
-}
 </style>
 </head>
 
-<body>
-<a class="skip-link" href="#main"
-   data-en="Skip to main content"
-   data-my="အဓိကအကြောင်းအရာသို့ ကျော်သွားရန်">Skip to main content</a>
+<body class="m-0 font-sans text-[17px] leading-[1.7] text-body bg-white">
+
+<a class="skip-link absolute left-4 -top-24 z-[1000] bg-ink text-white px-4 py-3 rounded-sm transition-all focus:top-4 focus:text-white"
+   href="#main" data-en="Skip to main content" data-my="အဓိကအကြောင်းအရာသို့ ကျော်သွားရန်">Skip to main content</a>
 
 <!-- ==================== HEADER ==================== -->
-<header class="hdr">
-  <div class="container hdr__inner">
-    <a class="brand" href="/Renovation/hubpage.html" aria-label="Profile Craft — Home">
-      <img src="../img/logoCrop.png" alt="ProfileCraft Logo"
-           class="logo-img" width="32" height="32">
-      <span class="brand__name">Profile<span>Craft</span></span>
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-line">
+  <div class="w-full max-w-container mx-auto px-6 flex items-center gap-6 h-[70px]">
+    <a class="flex items-center gap-2.5 text-ink shrink-0" href="/Renovation/hubpage.html" aria-label="Profile Craft — Home">
+      <img src="../img/logoCrop.png" alt="ProfileCraft Logo" class="w-8 h-8 object-contain" width="32" height="32">
+      <span class="font-extrabold text-lg tracking-tight text-ink">Profile<span class="text-brand">Craft</span></span>
     </a>
 
-    <nav class="nav" id="siteNav" aria-label="Primary">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="#top" data-en="Home" data-my="ပင်မ">Home</a></li>
-        <li><a class="nav__link" href="#services" data-en="Services" data-my="ဝန်ဆောင်မှုများ">Services</a></li>
-        <li><a class="nav__link" href="#about" data-en="About" data-my="အကြောင်း">About</a></li>
-        <li><a class="nav__link" href="#process" data-en="Process" data-my="လုပ်ငန်းစဉ်">Process</a></li>
-        <li><a class="nav__link" href="#contact" data-en="Contact" data-my="ဆက်သွယ်ရန်">Contact</a></li>
+    <nav class="ml-auto max-lg:fixed max-lg:inset-x-0 max-lg:top-[70px] max-lg:bg-white/95 max-lg:backdrop-blur-xl max-lg:border-b max-lg:border-line max-lg:p-4 max-lg:px-6 max-lg:shadow-s3 max-lg:-translate-y-[120%] max-lg:transition-transform max-lg:data-[open=true]:translate-y-0"
+         id="siteNav" aria-label="Primary" data-open="false">
+      <ul class="flex items-center gap-6 list-none m-0 p-0 max-lg:flex-col max-lg:items-stretch max-lg:gap-0">
+        <li class="m-0 max-lg:border-b max-lg:border-line max-lg:last:border-0"><a class="text-ink-2 text-[15px] font-medium hover:text-brand max-lg:block max-lg:py-4 max-lg:text-[17px]" href="#top" data-en="Home" data-my="ပင်မ">Home</a></li>
+        <li class="m-0 max-lg:border-b max-lg:border-line max-lg:last:border-0"><a class="text-ink-2 text-[15px] font-medium hover:text-brand max-lg:block max-lg:py-4 max-lg:text-[17px]" href="#services" data-en="Services" data-my="ဝန်ဆောင်မှုများ">Services</a></li>
+        <li class="m-0 max-lg:border-b max-lg:border-line max-lg:last:border-0"><a class="text-ink-2 text-[15px] font-medium hover:text-brand max-lg:block max-lg:py-4 max-lg:text-[17px]" href="#about" data-en="About" data-my="အကြောင်း">About</a></li>
+        <li class="m-0 max-lg:border-b max-lg:border-line max-lg:last:border-0"><a class="text-ink-2 text-[15px] font-medium hover:text-brand max-lg:block max-lg:py-4 max-lg:text-[17px]" href="#process" data-en="Process" data-my="လုပ်ငန်းစဉ်">Process</a></li>
+        <li class="m-0 max-lg:border-b max-lg:border-line max-lg:last:border-0"><a class="text-ink-2 text-[15px] font-medium hover:text-brand max-lg:block max-lg:py-4 max-lg:text-[17px]" href="#contact" data-en="Contact" data-my="ဆက်သွယ်ရန်">Contact</a></li>
       </ul>
     </nav>
 
-    <div class="hdr__actions">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="my" aria-pressed="false">MY</button>
+    <div class="flex items-center gap-3">
+      <div class="inline-flex border border-line-2 rounded-sm overflow-hidden bg-white/85" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true"
+                class="font-sans text-sm font-semibold px-2.5 py-1.5 border-0 bg-transparent text-muted cursor-pointer leading-none aria-pressed:bg-ink aria-pressed:text-white">EN</button>
+        <button type="button" data-set-lang="my" aria-pressed="false"
+                class="font-sans text-sm font-semibold px-2.5 py-1.5 border-0 bg-transparent text-muted cursor-pointer leading-none aria-pressed:bg-ink aria-pressed:text-white">MY</button>
       </div>
-      <a class="btn btn--primary" href="#contact"
-         data-en="Get Started" data-my="စတင်ရန်">Get Started</a>
-      <button class="burger" type="button" aria-label="Menu"
-              aria-expanded="false" aria-controls="siteNav" id="burger">
+      <a class="inline-flex items-center justify-center gap-2 font-sans text-[15px] font-semibold px-5 py-3 rounded-sm bg-brand text-white shadow-s1 hover:bg-brand-ink hover:shadow-brand transition-all"
+         href="#contact" data-en="Get Started" data-my="စတင်ရန်">Get Started</a>
+      <button class="burger hidden w-[42px] h-[42px] border border-line-2 bg-white/85 rounded-sm items-center justify-center cursor-pointer max-lg:inline-flex"
+              type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" id="burger">
         <span></span>
       </button>
     </div>
@@ -772,96 +254,71 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
 <main id="main">
 
   <!-- ==================== HERO ==================== -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-
+  <section class="relative bg-gradient-to-b from-white to-paper-blue border-b border-line pb-16" id="top" aria-labelledby="hero-title">
     <h1 id="hero-title" class="sr-only"
         data-en="Digital Solutions for Profiles &amp; Businesses"
         data-my="Profile နှင့် Business များအတွက် Digital Solutions">
       Digital Solutions for Profiles &amp; Businesses
     </h1>
 
-    <div class="hero-banner">
+    <div class="relative w-full bg-paper-3 leading-none overflow-hidden">
       <img src="../img/hubpage banner.png"
            alt="Profile Craft — Digital Solution. Banner showing Myanmar landmark scenery, a professional woman and dashboard interface visuals."
-           loading="eager" decoding="async" fetchpriority="high">
+           class="block w-full h-auto max-w-full" loading="eager" decoding="async" fetchpriority="high">
     </div>
 
     <!-- Floating service cards -->
-    <div class="hero-services">
+    <div class="hero-services relative z-10 grid grid-cols-3 gap-4 w-[min(1170px,calc(100%-40px))] -mt-20 mx-auto max-lg:w-[min(940px,calc(100%-32px))] max-md:grid-cols-1 max-md:w-[min(540px,calc(100%-32px))] max-md:gap-3">
 
-      <a class="service-card service-card--a"
-         href="./profile-service.html"
-         aria-label="Personal Profile — a professional online identity">
-        <span class="service-card__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="3.6"/>
-            <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>
+      <a class="flex items-start gap-3 px-5 py-4 rounded-2xl bg-white/90 backdrop-blur-xl border border-line-2/60 text-ink no-underline shadow-[0_18px_40px_-18px_rgba(15,23,42,.30),0_4px_10px_rgba(15,23,42,.05),inset_0_1px_0_rgba(255,255,255,.9)] hover:-translate-y-1.5 hover:border-brand hover:bg-white/98 hover:shadow-[0_30px_56px_-22px_rgba(29,78,216,.32),0_8px_18px_-8px_rgba(15,23,42,.12)] transition-all duration-200"
+         href="./profile-service.html" aria-label="Personal Profile — a professional online identity">
+        <span class="shrink-0 w-[38px] h-[38px] rounded-[10px] grid place-items-center bg-brand/10 text-brand" aria-hidden="true">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>
           </svg>
         </span>
-        <span class="service-card__body">
-          <span class="service-card__title"
-                data-en="Personal Profile"
-                data-my="Personal Profile">Personal Profile</span>
-          <span class="service-card__desc"
-                data-en="A professional online identity for individuals"
-                data-my="တစ်ဦးချင်းအတွက် professional online identity">A professional online identity for individuals</span>
-          <span class="service-card__cta">
+        <span class="flex flex-col gap-1 min-w-0">
+          <span class="text-[17px] font-bold text-brand tracking-tight leading-snug" data-en="Personal Profile" data-my="Personal Profile">Personal Profile</span>
+          <span class="text-sm font-medium text-body leading-snug" data-en="A professional online identity for individuals" data-my="တစ်ဦးချင်းအတွက် professional online identity">A professional online identity for individuals</span>
+          <span class="inline-flex items-center gap-1 mt-2 text-[13px] font-bold tracking-wide text-muted group-hover:text-brand">
             <span data-en="View Service" data-my="ဝန်ဆောင်မှု ကြည့်ရန်">View Service</span>
-            <span class="arw" aria-hidden="true">→</span>
+            <span aria-hidden="true">→</span>
           </span>
         </span>
-        
       </a>
 
-      <a class="service-card service-card--b"
-         href="./business-page-service.html"
-         aria-label="Business Website — menu, catalog and small online shop">
-        <span class="service-card__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3.5 9.5 5 4h14l1.5 5.5"/>
-            <path d="M4.5 9.5V20h15V9.5"/>
+      <a class="flex items-start gap-3 px-5 py-4 rounded-2xl bg-white/90 backdrop-blur-xl border border-line-2/60 text-ink no-underline shadow-[0_18px_40px_-18px_rgba(15,23,42,.30),0_4px_10px_rgba(15,23,42,.05),inset_0_1px_0_rgba(255,255,255,.9)] hover:-translate-y-1.5 hover:border-brand hover:bg-white/98 hover:shadow-[0_30px_56px_-22px_rgba(29,78,216,.32),0_8px_18px_-8px_rgba(15,23,42,.12)] transition-all duration-200"
+         href="./business-page-service.html" aria-label="Business Website — menu, catalog and small online shop">
+        <span class="shrink-0 w-[38px] h-[38px] rounded-[10px] grid place-items-center bg-amber-600/10 text-amber-700" aria-hidden="true">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M4.5 9.5V20h15V9.5"/>
             <path d="M3.5 9.5a2.5 2.5 0 0 0 4.25 1.8 2.5 2.5 0 0 0 3.75 0 2.5 2.5 0 0 0 3.75 0 2.5 2.5 0 0 0 4.25-1.8"/>
             <path d="M9.5 20v-5.5h5V20"/>
           </svg>
         </span>
-        <span class="service-card__body">
-          <span class="service-card__title"
-                data-en="Business Website"
-                data-my="Business Website">Business Website</span>
-          <span class="service-card__desc"
-                data-en="Restaurant menu, product catalog &amp; small online shop"
-                data-my="Restaurant menu၊ product catalog နှင့် အသေးစား online shop">Restaurant menu, product catalog &amp; small online shop</span>
-          <span class="service-card__cta">
+        <span class="flex flex-col gap-1 min-w-0">
+          <span class="text-[17px] font-bold text-brand tracking-tight leading-snug" data-en="Business Website" data-my="Business Website">Business Website</span>
+          <span class="text-sm font-medium text-body leading-snug" data-en="Restaurant menu, product catalog &amp; small online shop" data-my="Restaurant menu၊ product catalog နှင့် အသေးစား online shop">Restaurant menu, product catalog &amp; small online shop</span>
+          <span class="inline-flex items-center gap-1 mt-2 text-[13px] font-bold tracking-wide text-muted">
             <span data-en="View Service" data-my="ဝန်ဆောင်မှု ကြည့်ရန်">View Service</span>
-            <span class="arw" aria-hidden="true">→</span>
+            <span aria-hidden="true">→</span>
           </span>
         </span>
       </a>
 
-      <a class="service-card service-card--c"
-         href="./pos-system-service.html"
-         aria-label="POS / Business System — sales, orders, inventory and reports">
-        <span class="service-card__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 20V11"/>
-            <path d="M10 20V5"/>
-            <path d="M16 20v-6"/>
-            <path d="M22 20H2"/>
+      <a class="flex items-start gap-3 px-5 py-4 rounded-2xl bg-white/90 backdrop-blur-xl border border-line-2/60 text-ink no-underline shadow-[0_18px_40px_-18px_rgba(15,23,42,.30),0_4px_10px_rgba(15,23,42,.05),inset_0_1px_0_rgba(255,255,255,.9)] hover:-translate-y-1.5 hover:border-brand hover:bg-white/98 hover:shadow-[0_30px_56px_-22px_rgba(29,78,216,.32),0_8px_18px_-8px_rgba(15,23,42,.12)] transition-all duration-200"
+         href="./pos-system-service.html" aria-label="POS / Business System — sales, orders, inventory and reports">
+        <span class="shrink-0 w-[38px] h-[38px] rounded-[10px] grid place-items-center bg-accent/10 text-accent" aria-hidden="true">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M22 20H2"/>
           </svg>
         </span>
-        <span class="service-card__body">
-          <span class="service-card__title"
-                data-en="POS / Business System"
-                data-my="POS / Business System">POS / Business System</span>
-          <span class="service-card__desc"
-                data-en="Sales, orders, inventory &amp; reports — internal system"
-                data-my="Sales၊ orders၊ inventory နှင့် reports — အတွင်းပိုင်း system">Sales, orders, inventory &amp; reports — internal system</span>
-          <span class="service-card__cta">
+        <span class="flex flex-col gap-1 min-w-0">
+          <span class="text-[17px] font-bold text-brand tracking-tight leading-snug" data-en="POS / Business System" data-my="POS / Business System">POS / Business System</span>
+          <span class="text-sm font-medium text-body leading-snug" data-en="Sales, orders, inventory &amp; reports — internal system" data-my="Sales၊ orders၊ inventory နှင့် reports — အတွင်းပိုင်း system">Sales, orders, inventory &amp; reports — internal system</span>
+          <span class="inline-flex items-center gap-1 mt-2 text-[13px] font-bold tracking-wide text-muted">
             <span data-en="View Service" data-my="ဝန်ဆောင်မှု ကြည့်ရန်">View Service</span>
-            <span class="arw" aria-hidden="true">→</span>
+            <span aria-hidden="true">→</span>
           </span>
         </span>
       </a>
@@ -870,34 +327,35 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
   </section>
 
   <!-- ==================== INTRODUCTION ==================== -->
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="intro reveal">
+  <section class="py-24 relative bg-gradient-to-b from-white to-[#FAFBFC]" id="about" aria-labelledby="about-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] gap-16 items-start max-lg:grid-cols-1 max-lg:gap-8">
         <div>
-          <span class="eyebrow"
+          <span class="inline-flex items-center gap-2.5 text-sm font-bold tracking-[.1em] uppercase text-brand mb-3 leading-snug eyebrow"
                 data-en="About Profile Craft" data-my="Profile Craft အကြောင်း">About Profile Craft</span>
-          <h2 id="about-title"
+          <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+              id="about-title"
               data-en="Digital solutions built around your needs."
               data-my="သင့်လိုအပ်ချက်အပေါ် အခြေခံသော digital solution များ။">
             Digital solutions built around your needs.
           </h2>
         </div>
         <div>
-          <p class="intro__lead"
+          <p class="text-[19px] text-ink-2 leading-[1.65] mb-6 font-medium"
              data-en="Profile Craft provides practical digital solutions for individuals, small businesses and organisations — from a single professional profile to a complete internal management system."
              data-my="Profile Craft သည် တစ်ဦးချင်း၊ အသေးစား လုပ်ငန်းများနှင့် အဖွဲ့အစည်းများအတွက် လက်တွေ့ကျသော digital solution များကို ပံ့ပိုးပေးပါသည် — professional profile တစ်ခုမှ internal management system အပြည့်အစုံအထိ။">
             Profile Craft provides practical digital solutions for individuals, small businesses and organisations — from a single professional profile to a complete internal management system.
           </p>
-          <p class="intro__body"
+          <p class="text-body mb-4"
              data-en="Every project is planned according to the required features, data and business workflow. We do not force a fixed package — instead, we identify what the project actually needs and build the right solution for that scope."
              data-my="Project တိုင်းကို လိုအပ်သော features များ၊ data နှင့် business workflow အလိုက် စီမံရေးဆွဲပါသည်။ ပုံသေ package ကို အတင်းအကြပ် မထည့်ပါ — project အတွက် အမှန်တကယ် လိုအပ်သည်ကို ဖော်ထုတ်ပြီး သင့်လျော်သော solution ကို တည်ဆောက်ပေးပါသည်။">
             Every project is planned according to the required features, data and business workflow. We do not force a fixed package — instead, we identify what the project actually needs and build the right solution for that scope.
           </p>
-          <ul class="intro__points">
-            <li data-en="Profiles for individuals &amp; professionals" data-my="တစ်ဦးချင်းနှင့် professionals များအတွက် Profile များ">Profiles for individuals &amp; professionals</li>
-            <li data-en="Customer-facing business websites" data-my="Customer-facing business website များ">Customer-facing business websites</li>
-            <li data-en="Internal POS &amp; management systems" data-my="Internal POS နှင့် management system များ">Internal POS &amp; management systems</li>
-            <li data-en="Deployment assistance on request" data-my="တောင်းဆိုပါက deployment အကူအညီ">Deployment assistance on request</li>
+          <ul class="list-none mt-6 mx-0 mb-0 p-0 grid grid-cols-2 gap-x-6 gap-y-3 max-md:grid-cols-1">
+            <li class="intro-check flex gap-3 items-start text-[15px] text-ink-2 font-medium" data-en="Profiles for individuals &amp; professionals" data-my="တစ်ဦးချင်းနှင့် professionals များအတွက် Profile များ">Profiles for individuals &amp; professionals</li>
+            <li class="intro-check flex gap-3 items-start text-[15px] text-ink-2 font-medium" data-en="Customer-facing business websites" data-my="Customer-facing business website များ">Customer-facing business websites</li>
+            <li class="intro-check flex gap-3 items-start text-[15px] text-ink-2 font-medium" data-en="Internal POS &amp; management systems" data-my="Internal POS နှင့် management system များ">Internal POS &amp; management systems</li>
+            <li class="intro-check flex gap-3 items-start text-[15px] text-ink-2 font-medium" data-en="Deployment assistance on request" data-my="တောင်းဆိုပါက deployment အကူအညီ">Deployment assistance on request</li>
           </ul>
         </div>
       </div>
@@ -905,12 +363,13 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
   </section>
 
   <!-- ==================== SERVICES ==================== -->
-  <section class="section section--alt" id="services" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow"
+  <section class="py-24 relative bg-gradient-to-b from-[#F5F7FA] to-[#EEF2F7]" id="services" aria-labelledby="services-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal max-w-[780px] mb-12">
+        <span class="inline-flex items-center gap-2.5 text-sm font-bold tracking-[.1em] uppercase text-brand mb-3 leading-snug eyebrow"
               data-en="Our Services" data-my="ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုများ">Our Services</span>
-        <h2 id="services-title"
+        <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+            id="services-title"
             data-en="Explore our digital solutions and choose the service that fits your needs."
             data-my="ကျွန်ုပ်တို့၏ digital solution များကို လေ့လာပြီး သင့်လိုအပ်ချက်နှင့် ကိုက်ညီသော ဝန်ဆောင်မှုကို ရွေးချယ်ပါ။">
           Explore our digital solutions and choose the service that fits your needs.
@@ -918,231 +377,249 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
       </div>
 
       <!-- ===== SERVICE 01 — PERSONAL PROFILE ===== -->
-      <article class="svc-block reveal" id="svc-profile" aria-labelledby="svc-profile-title">
-        <div class="svc-block__content">
-          <span class="svc-block__eyebrow"
+      <article class="reveal grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-[clamp(28px,4.5vw,64px)] items-center py-24 border-t border-line first:border-t-0 first:pt-4 last:pb-4 max-lg:grid-cols-1 max-lg:gap-8 max-lg:py-12"
+               id="svc-profile" aria-labelledby="svc-profile-title">
+        <div>
+          <span class="svc-block__eyebrow inline-flex items-center gap-2.5 text-sm font-bold tracking-[.08em] uppercase text-brand mb-4 leading-snug"
                 data-en="Service 01 · Personal Profile"
                 data-my="ဝန်ဆောင်မှု ၀၁ · Personal Profile">Service 01 · Personal Profile</span>
-          <h3 id="svc-profile-title"
+          <h3 class="text-[clamp(30px,3vw,44px)] leading-[1.15] font-extrabold text-ink tracking-[-.025em] mb-6 text-balance max-md:text-[clamp(26px,6vw,34px)]"
+              id="svc-profile-title"
               data-en="A professional online identity, built to represent you."
               data-my="သင့်ကို ကိုယ်စားပြုရန် တည်ဆောက်ထားသော professional online identity။">
             A professional online identity, built to represent you.
           </h3>
-          <p class="svc-block__lead"
+          <p class="text-[18px] text-body mb-6 max-w-[56ch] leading-[1.75]"
              data-en="Profile websites for individuals, professionals and personal brands. Start with a simple static profile — or add interactive and data-driven functions when your project needs them."
              data-my="တစ်ဦးချင်း၊ professionals များနှင့် personal brand များအတွက် profile website များ။ ရိုးရှင်းသော static profile ဖြင့် စတင်နိုင်သည် — သို့မဟုတ် သင့် project လိုအပ်သည့်အခါ interactive နှင့် data-driven function များကို ထည့်နိုင်ပါသည်။">
             Profile websites for individuals, professionals and personal brands. Start with a simple static profile — or add interactive and data-driven functions when your project needs them.
           </p>
-          <ul class="svc-block__caps">
-            <li data-en="Static Profile — information-based, updated through project revisions" data-my="Static Profile — အချက်အလက် အခြေခံ၊ project revision များမှတစ်ဆင့် update လုပ်သည်">Static Profile — information-based, updated through project revisions</li>
-            <li data-en="Dynamic Profile — interactive sections and data management" data-my="Dynamic Profile — interactive section များနှင့် data management">Dynamic Profile — interactive sections and data management</li>
-            <li data-en="Functional Profile — appointment, schedule and services" data-my="Functional Profile — appointment၊ schedule နှင့် services">Functional Profile — appointment, schedule and services</li>
-            <li data-en="CRUD and cloud data integration when required" data-my="လိုအပ်ပါက CRUD နှင့် cloud data integration">CRUD and cloud data integration when required</li>
+          <ul class="list-none m-0 mb-6 p-0 grid grid-cols-2 gap-x-6 gap-y-3 max-md:grid-cols-1">
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Static Profile — information-based, updated through project revisions" data-my="Static Profile — အချက်အလက် အခြေခံ၊ project revision များမှတစ်ဆင့် update လုပ်သည်">Static Profile — information-based, updated through project revisions</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Dynamic Profile — interactive sections and data management" data-my="Dynamic Profile — interactive section များနှင့် data management">Dynamic Profile — interactive sections and data management</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Functional Profile — appointment, schedule and services" data-my="Functional Profile — appointment၊ schedule နှင့် services">Functional Profile — appointment, schedule and services</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="CRUD and cloud data integration when required" data-my="လိုအပ်ပါက CRUD နှင့် cloud data integration">CRUD and cloud data integration when required</li>
           </ul>
-          <div class="svc-block__meta" aria-label="Technologies">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Cloudflare</span>
+          <div class="flex flex-wrap gap-2 mb-6" aria-label="Technologies">
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">HTML</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">CSS</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">JavaScript</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">Cloudflare</span>
           </div>
-          <div class="svc-block__foot">
-            <span data-en="For individuals &amp; professionals"
-                  data-my="တစ်ဦးချင်းနှင့် professionals များအတွက်">For individuals &amp; professionals</span>
-            <a class="btn btn--read" href="./profile-service.html">
+          <div class="flex flex-wrap gap-4 items-center justify-between max-sm:flex-col max-sm:items-stretch">
+            <span class="text-[15px] text-muted font-medium leading-relaxed"
+                  data-en="For individuals &amp; professionals" data-my="တစ်ဦးချင်းနှင့် professionals များအတွက်">For individuals &amp; professionals</span>
+            <a class="inline-flex items-center justify-center gap-2 text-[15px] font-semibold px-5 py-3 rounded-sm bg-white/85 text-brand border border-line-2 hover:border-brand hover:bg-brand-soft hover:text-brand-ink transition-all max-sm:w-full"
+               href="./profile-service.html">
               <span data-en="Read More" data-my="အသေးစိတ် ဖတ်ရန်">Read More</span>
-              <span class="arw" aria-hidden="true">→</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
-
-        <div class="svc-block__visual">
+        <div class="self-start block">
           <img src="../img/profile-service-ad.png"
                alt="Profile Website — professional online identity service"
-               loading="lazy" decoding="async">
+               class="w-full h-auto max-w-full block" loading="lazy" decoding="async">
         </div>
       </article>
 
       <!-- ===== SERVICE 02 — BUSINESS WEBSITE ===== -->
-      <article class="svc-block svc-block--reverse reveal" id="svc-business" aria-labelledby="svc-business-title">
-        <div class="svc-block__content">
-          <span class="svc-block__eyebrow"
+      <article class="reveal grid grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] gap-[clamp(28px,4.5vw,64px)] items-center py-24 border-t border-line max-lg:grid-cols-1 max-lg:gap-8 max-lg:py-12"
+               id="svc-business" aria-labelledby="svc-business-title">
+        <div class="order-2 max-lg:order-2">
+          <span class="svc-block__eyebrow inline-flex items-center gap-2.5 text-sm font-bold tracking-[.08em] uppercase text-brand mb-4 leading-snug"
                 data-en="Service 02 · Business Website"
                 data-my="ဝန်ဆောင်မှု ၀၂ · Business Website">Service 02 · Business Website</span>
-          <h3 id="svc-business-title"
+          <h3 class="text-[clamp(30px,3vw,44px)] leading-[1.15] font-extrabold text-ink tracking-[-.025em] mb-6 text-balance"
+              id="svc-business-title"
               data-en="A customer-facing website that shows your business clearly."
               data-my="သင့်လုပ်ငန်းကို ရှင်းလင်းစွာ ပြသော customer-facing website။">
             A customer-facing website that shows your business clearly.
           </h3>
-          <p class="svc-block__lead"
+          <p class="text-[18px] text-body mb-6 max-w-[56ch] leading-[1.75]"
              data-en="Websites designed for restaurants, small shops, product showcases and local service businesses — so customers can understand what you offer, view your menu or products, and find your contact and location."
              data-my="Restaurant များ၊ အသေးစား shop များ၊ product showcase များနှင့် local service business များအတွက် ဒီဇိုင်းရေးဆွဲထားသော website များ — customer များအတွက် သင်ပံ့ပိုးသည့် အရာများကို နားလည်နိုင်ရန်၊ menu သို့မဟုတ် product များကို ကြည့်နိုင်ရန်၊ contact နှင့် location ကို ရှာနိုင်ရန်။">
             Websites designed for restaurants, small shops, product showcases and local service businesses — so customers can understand what you offer, view your menu or products, and find your contact and location.
           </p>
-          <ul class="svc-block__caps">
-            <li data-en="Restaurants and digital menus" data-my="Restaurant များနှင့် digital menu များ">Restaurants and digital menus</li>
-            <li data-en="Small shops and product showcases" data-my="အသေးစား shop များနှင့် product showcase များ">Small shops and product showcases</li>
-            <li data-en="Business information, contact and location" data-my="Business information၊ contact နှင့် location">Business information, contact and location</li>
-            <li data-en="Budget or professional deployment options" data-my="Budget သို့မဟုတ် professional deployment ရွေးချယ်စရာများ">Budget or professional deployment options</li>
+          <ul class="list-none m-0 mb-6 p-0 grid grid-cols-2 gap-x-6 gap-y-3 max-md:grid-cols-1">
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Restaurants and digital menus" data-my="Restaurant များနှင့် digital menu များ">Restaurants and digital menus</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Small shops and product showcases" data-my="အသေးစား shop များနှင့် product showcase များ">Small shops and product showcases</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Business information, contact and location" data-my="Business information၊ contact နှင့် location">Business information, contact and location</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Budget or professional deployment options" data-my="Budget သို့မဟုတ် professional deployment ရွေးချယ်စရာများ">Budget or professional deployment options</li>
           </ul>
-          <div class="svc-block__meta" aria-label="Technologies">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            <span>GitHub Pages</span><span>Cloudflare</span>
+          <div class="flex flex-wrap gap-2 mb-6" aria-label="Technologies">
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">HTML</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">CSS</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">JavaScript</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">GitHub Pages</span>
+            <span class="text-sm font-semibold text-brand-ink bg-brand/8 border border-brand/15 rounded-lg px-3 py-1.5 leading-snug">Cloudflare</span>
           </div>
-          <div class="svc-block__foot">
-            <span data-en="Budget or professional deployment"
-                  data-my="Budget သို့မဟုတ် professional deployment">Budget or professional deployment</span>
-            <a class="btn btn--read" href="./business-page-service.html">
+          <div class="flex flex-wrap gap-4 items-center justify-between max-sm:flex-col max-sm:items-stretch">
+            <span class="text-[15px] text-muted font-medium leading-relaxed"
+                  data-en="Budget or professional deployment" data-my="Budget သို့မဟုတ် professional deployment">Budget or professional deployment</span>
+            <a class="inline-flex items-center justify-center gap-2 text-[15px] font-semibold px-5 py-3 rounded-sm bg-white/85 text-brand border border-line-2 hover:border-brand hover:bg-brand-soft hover:text-brand-ink transition-all max-sm:w-full"
+               href="./business-page-service.html">
               <span data-en="Read More" data-my="အသေးစိတ် ဖတ်ရန်">Read More</span>
-              <span class="arw" aria-hidden="true">→</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
-
-        <div class="svc-block__visual">
+        <div class="order-1 max-lg:order-1 self-start block">
           <img src="../img/business-service-ad.png"
                alt="Business Page &amp; Mini Shop — customer-facing website service"
-               loading="lazy" decoding="async">
+               class="w-full h-auto max-w-full block" loading="lazy" decoding="async">
         </div>
       </article>
 
       <!-- ===== SERVICE 03 — POS / BUSINESS SYSTEM ===== -->
-      <article class="svc-block svc-block--sys reveal" id="svc-pos" aria-labelledby="svc-pos-title">
-        <div class="svc-block__content">
-          <span class="svc-block__eyebrow"
+      <article class="reveal grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-[clamp(28px,4.5vw,64px)] items-center py-24 border-t border-line"
+               id="svc-pos" aria-labelledby="svc-pos-title">
+        <div>
+          <span class="svc-block__eyebrow inline-flex items-center gap-2.5 text-sm font-bold tracking-[.08em] uppercase text-accent mb-4 leading-snug"
                 data-en="Service 03 · POS &amp; Business Management"
                 data-my="ဝန်ဆောင်မှု ၀၃ · POS နှင့် Business Management">Service 03 · POS &amp; Business Management</span>
-          <h3 id="svc-pos-title"
+          <h3 class="text-[clamp(30px,3vw,44px)] leading-[1.15] font-extrabold text-ink tracking-[-.025em] mb-6 text-balance"
+              id="svc-pos-title"
               data-en="An internal system for sales, orders, inventory and reports."
               data-my="Sales၊ Orders၊ Inventory နှင့် Reports များအတွက် အတွင်းပိုင်း system။">
             An internal system for sales, orders, inventory and reports.
           </h3>
-          <div class="callout">
-            <p class="callout__label"
+          <div class="bg-accent-soft/85 border border-emerald-500/20 rounded-lg px-6 py-4 mb-6">
+            <p class="text-sm font-bold tracking-[.12em] uppercase text-accent mb-1"
                data-en="Key Difference" data-my="အဓိက ကွာခြားချက်">Key Difference</p>
-            <p data-en="A Business Website is customer-facing. A POS / Business Management System is internal — used by owners, managers and staff to run day-to-day operations."
+            <p class="m-0 text-[17px] text-body leading-[1.7]"
+               data-en="A Business Website is customer-facing. A POS / Business Management System is internal — used by owners, managers and staff to run day-to-day operations."
                data-my="Business Website သည် customer-facing ဖြစ်သည်။ POS / Business Management System သည် အတွင်းပိုင်းဖြစ်သည် — owner၊ manager နှင့် staff များက နေ့စဉ် operation များ လည်ပတ်ရန် အသုံးပြုသည်။">
               A Business Website is customer-facing. A POS / Business Management System is internal — used by owners, managers and staff to run day-to-day operations.
             </p>
           </div>
-          <ul class="svc-block__caps">
-            <li data-en="Sales, orders and product management" data-my="Sales၊ Orders နှင့် Product Management">Sales, orders and product management</li>
-            <li data-en="Inventory and customer records" data-my="Inventory နှင့် Customer Records">Inventory and customer records</li>
-            <li data-en="Reports, dashboard and admin / user management" data-my="Reports၊ Dashboard နှင့် Admin / User Management">Reports, dashboard and admin / user management</li>
-            <li data-en="Requires backend + SQL database infrastructure" data-my="Backend + SQL Database infrastructure လိုအပ်သည်">Requires backend + SQL database infrastructure</li>
+          <ul class="list-none m-0 mb-6 p-0 grid grid-cols-2 gap-x-6 gap-y-3 max-md:grid-cols-1">
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Sales, orders and product management" data-my="Sales၊ Orders နှင့် Product Management">Sales, orders and product management</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Inventory and customer records" data-my="Inventory နှင့် Customer Records">Inventory and customer records</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Reports, dashboard and admin / user management" data-my="Reports၊ Dashboard နှင့် Admin / User Management">Reports, dashboard and admin / user management</li>
+            <li class="cap-li flex gap-2.5 items-start text-[17px] text-body font-medium py-1.5 leading-[1.65]" data-en="Requires backend + SQL database infrastructure" data-my="Backend + SQL Database infrastructure လိုအပ်သည်">Requires backend + SQL database infrastructure</li>
           </ul>
-          <div class="svc-block__meta" aria-label="Technologies">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            <span>PHP</span><span>SQL</span><span>Backend</span>
+          <div class="flex flex-wrap gap-2 mb-6" aria-label="Technologies">
+            <span class="text-sm font-semibold text-emerald-900 bg-emerald-500/8 border border-emerald-500/18 rounded-lg px-3 py-1.5 leading-snug">HTML</span>
+            <span class="text-sm font-semibold text-emerald-900 bg-emerald-500/8 border border-emerald-500/18 rounded-lg px-3 py-1.5 leading-snug">CSS</span>
+            <span class="text-sm font-semibold text-emerald-900 bg-emerald-500/8 border border-emerald-500/18 rounded-lg px-3 py-1.5 leading-snug">JavaScript</span>
+            <span class="text-sm font-semibold text-emerald-900 bg-emerald-500/8 border border-emerald-500/18 rounded-lg px-3 py-1.5 leading-snug">PHP</span>
+            <span class="text-sm font-semibold text-emerald-900 bg-emerald-500/8 border border-emerald-500/18 rounded-lg px-3 py-1.5 leading-snug">SQL</span>
+            <span class="text-sm font-semibold text-emerald-900 bg-emerald-500/8 border border-emerald-500/18 rounded-lg px-3 py-1.5 leading-snug">Backend</span>
           </div>
-          <div class="svc-block__foot">
-            <span data-en="Requires backend &amp; database"
-                  data-my="Backend နှင့် Database လိုအပ်သည်">Requires backend &amp; database</span>
-            <a class="btn btn--read" href="./pos-system-service.html">
+          <div class="flex flex-wrap gap-4 items-center justify-between max-sm:flex-col max-sm:items-stretch">
+            <span class="text-[15px] text-muted font-medium leading-relaxed"
+                  data-en="Requires backend &amp; database" data-my="Backend နှင့် Database လိုအပ်သည်">Requires backend &amp; database</span>
+            <a class="inline-flex items-center justify-center gap-2 text-[15px] font-semibold px-5 py-3 rounded-sm bg-white/85 text-brand border border-line-2 hover:border-brand hover:bg-brand-soft hover:text-brand-ink transition-all max-sm:w-full"
+               href="./pos-system-service.html">
               <span data-en="Read More" data-my="အသေးစိတ် ဖတ်ရန်">Read More</span>
-              <span class="arw" aria-hidden="true">→</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
-
-        <div class="svc-block__visual">
+        <div class="self-start block">
           <img src="../img/pos-service-ad.png"
                alt="Custom POS System — business management system service"
-               loading="lazy" decoding="async">
+               class="w-full h-auto max-w-full block" loading="lazy" decoding="async">
         </div>
       </article>
     </div>
   </section>
 
   <!-- ==================== WHY PROFILE CRAFT ==================== -->
-  <section class="section section--blue" id="why" aria-labelledby="why-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow"
+  <section class="py-24 relative bg-gradient-to-b from-paper-blue to-[#EFF4FF]" id="why" aria-labelledby="why-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal max-w-[780px] mb-12">
+        <span class="inline-flex items-center gap-2.5 text-sm font-bold tracking-[.1em] uppercase text-brand mb-3 leading-snug eyebrow"
               data-en="Why Profile Craft" data-my="Profile Craft ကို ဘာကြောင့် ရွေးချယ်သင့်သနည်း">Why Profile Craft</span>
-        <h2 id="why-title"
+        <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+            id="why-title"
             data-en="Practical advantages — not marketing claims."
             data-my="လက်တွေ့ကျသော အားသာချက်များ — marketing claim များ မဟုတ်ပါ။">
           Practical advantages — not marketing claims.
         </h2>
-        <p data-en="The reasons customers work with us are practical ones, and we are happy to be judged on them."
+        <p class="text-body text-[18px] m-0 leading-[1.75]"
+           data-en="The reasons customers work with us are practical ones, and we are happy to be judged on them."
            data-my="Customer များ ကျွန်ုပ်တို့နှင့် လုပ်ကိုင်ရသည့် အကြောင်းရင်းများသည် လက်တွေ့ကျသည် — ၎င်းတို့ဖြင့် အကဲဖြတ်ခံရရန် ကျွန်ုပ်တို့ ဝမ်းမြောက်ပါသည်။">
           The reasons customers work with us are practical ones, and we are happy to be judged on them.
         </p>
       </div>
 
-      <div class="why">
-        <div class="why__panel reveal">
-          <div class="why__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
+        <div class="reveal grid grid-cols-[44px_1fr] gap-6 p-8 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg shadow-s1 hover:-translate-y-0.5 hover:shadow-s2 transition-all">
+          <div class="w-11 h-11 rounded-[10px] grid place-items-center bg-brand-soft text-brand" aria-hidden="true">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 7h16M4 12h10M4 17h7"/>
             </svg>
           </div>
           <div>
-            <h3 data-en="Requirement-Based Development" data-my="လိုအပ်ချက်အခြေခံ တည်ဆောက်မှု">Requirement-Based Development</h3>
-            <p data-en="Projects are planned according to the customer's actual needs — not forced into a fixed package."
+            <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Requirement-Based Development" data-my="လိုအပ်ချက်အခြေခံ တည်ဆောက်မှု">Requirement-Based Development</h3>
+            <p class="m-0 text-[17px] text-body leading-[1.7]"
+               data-en="Projects are planned according to the customer's actual needs — not forced into a fixed package."
                data-my="Project များကို customer ၏ အမှန်တကယ် လိုအပ်ချက်အလိုက် စီမံရေးဆွဲပါသည် — ပုံသေ package ထဲ အတင်းအကြပ် မထည့်ပါ။">
               Projects are planned according to the customer's actual needs — not forced into a fixed package.
             </p>
           </div>
         </div>
 
-        <div class="why__panel reveal">
-          <div class="why__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <div class="reveal grid grid-cols-[44px_1fr] gap-6 p-8 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg shadow-s1 hover:-translate-y-0.5 hover:shadow-s2 transition-all">
+          <div class="w-11 h-11 rounded-[10px] grid place-items-center bg-brand-soft text-brand" aria-hidden="true">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
             </svg>
           </div>
           <div>
-            <h3 data-en="Scalable Service Options" data-my="ချဲ့ထွင်နိုင်သော ဝန်ဆောင်မှု ရွေးချယ်စရာများ">Scalable Service Options</h3>
-            <p data-en="Start with a simple solution and add more advanced functionality later when required."
+            <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Scalable Service Options" data-my="ချဲ့ထွင်နိုင်သော ဝန်ဆောင်မှု ရွေးချယ်စရာများ">Scalable Service Options</h3>
+            <p class="m-0 text-[17px] text-body leading-[1.7]"
+               data-en="Start with a simple solution and add more advanced functionality later when required."
                data-my="ရိုးရှင်းသော solution ဖြင့် စတင်ပြီး လိုအပ်သည့်အခါ အဆင့်မြင့် functionality များကို နောက်ပိုင်းတွင် ထည့်နိုင်ပါသည်။">
               Start with a simple solution and add more advanced functionality later when required.
             </p>
           </div>
         </div>
 
-        <div class="why__panel reveal">
-          <div class="why__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <div class="reveal grid grid-cols-[44px_1fr] gap-6 p-8 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg shadow-s1 hover:-translate-y-0.5 hover:shadow-s2 transition-all">
+          <div class="w-11 h-11 rounded-[10px] grid place-items-center bg-brand-soft text-brand" aria-hidden="true">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="m8 16-4-4 4-4M16 8l4 4-4 4M13 4l-2 16"/>
             </svg>
           </div>
           <div>
-            <h3 data-en="Clear Technology Choices" data-my="ရှင်းလင်းသော နည်းပညာ ရွေးချယ်မှု">Clear Technology Choices</h3>
-            <p data-en="We use appropriate technologies for the job, and explain which ones are used and why."
+            <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Clear Technology Choices" data-my="ရှင်းလင်းသော နည်းပညာ ရွေးချယ်မှု">Clear Technology Choices</h3>
+            <p class="m-0 text-[17px] text-body leading-[1.7]"
+               data-en="We use appropriate technologies for the job, and explain which ones are used and why."
                data-my="အလုပ်အတွက် သင့်လျော်သော နည်းပညာများကို အသုံးပြုပြီး မည်သည့် နည်းပညာကို ဘာကြောင့် သုံးသည်ကို ရှင်းပြပါသည်။">
               We use appropriate technologies for the job, and explain which ones are used and why.
             </p>
           </div>
         </div>
 
-        <div class="why__panel reveal">
-          <div class="why__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v18"/><path d="M5 8c2 0 3-1 3-3M19 8c-2 0-3-1-3-3"/>
-              <path d="M4 13a8 8 0 0 0 16 0"/>
+        <div class="reveal grid grid-cols-[44px_1fr] gap-6 p-8 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg shadow-s1 hover:-translate-y-0.5 hover:shadow-s2 transition-all">
+          <div class="w-11 h-11 rounded-[10px] grid place-items-center bg-brand-soft text-brand" aria-hidden="true">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/><path d="M5 8c2 0 3-1 3-3M19 8c-2 0-3-1-3-3"/><path d="M4 13a8 8 0 0 0 16 0"/>
             </svg>
           </div>
           <div>
-            <h3 data-en="Flexible Deployment" data-my="လိုက်လျောညီထွေ Deployment">Flexible Deployment</h3>
-            <p data-en="Suitable deployment options can be selected according to budget and project complexity."
+            <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Flexible Deployment" data-my="လိုက်လျောညီထွေ Deployment">Flexible Deployment</h3>
+            <p class="m-0 text-[17px] text-body leading-[1.7]"
+               data-en="Suitable deployment options can be selected according to budget and project complexity."
                data-my="Budget နှင့် project ရှုပ်ထွေးမှုအလိုက် သင့်လျော်သော deployment ရွေးချယ်စရာများကို ရွေးချယ်နိုင်ပါသည်။">
               Suitable deployment options can be selected according to budget and project complexity.
             </p>
           </div>
         </div>
 
-        <div class="why__panel why__panel--wide reveal">
-          <div class="why__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <div class="reveal col-span-full grid grid-cols-[44px_1fr] gap-6 p-8 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg shadow-s1 max-lg:col-span-1">
+          <div class="w-11 h-11 rounded-[10px] grid place-items-center bg-accent-soft text-accent" aria-hidden="true">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
             </svg>
           </div>
           <div>
-            <h3 data-en="Practical Solutions" data-my="လက်တွေ့ကျသော ဖြေရှင်းချက်များ">Practical Solutions</h3>
-            <p data-en="We focus on useful business functions rather than unnecessary features. Every module in your project has to earn its place — no cost added without value added."
+            <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Practical Solutions" data-my="လက်တွေ့ကျသော ဖြေရှင်းချက်များ">Practical Solutions</h3>
+            <p class="m-0 text-[17px] text-body leading-[1.7]"
+               data-en="We focus on useful business functions rather than unnecessary features. Every module in your project has to earn its place — no cost added without value added."
                data-my="မလိုအပ်သော feature များထက် အသုံးဝင်သော business function များကို အာရုံစိုက်ပါသည်။ သင့် project ရှိ module တိုင်း နေရာရထိုက်ရမည် — တန်ဖိုး မထည့်ဘဲ ကုန်ကျစရိတ် မတိုးပါ။">
               We focus on useful business functions rather than unnecessary features. Every module in your project has to earn its place — no cost added without value added.
             </p>
@@ -1153,189 +630,438 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
   </section>
 
   <!-- ==================== HOW IT WORKS ==================== -->
-  <section class="section" id="process" aria-labelledby="process-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-en="How It Works" data-my="လုပ်ဆောင်ပုံ">How It Works</span>
-        <h2 id="process-title"
+  <section class="py-24 relative bg-gradient-to-b from-white to-[#FAFBFC]" id="process" aria-labelledby="process-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal max-w-[780px] mb-12">
+        <span class="inline-flex items-center gap-2.5 text-sm font-bold tracking-[.1em] uppercase text-brand mb-3 leading-snug eyebrow"
+              data-en="How It Works" data-my="လုပ်ဆောင်ပုံ">How It Works</span>
+        <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+            id="process-title"
             data-en="A clear six-step workflow."
             data-my="ရှင်းလင်းသော ခြောက်ဆင့် workflow။">A clear six-step workflow.</h2>
-        <p data-en="You always know which stage your project is in and what comes next."
+        <p class="text-body text-[18px] m-0 leading-[1.75]"
+           data-en="You always know which stage your project is in and what comes next."
            data-my="သင့် project မည်သည့် stage တွင် ရှိသည်နှင့် နောက်ဘာလာမည်ကို အမြဲသိရှိနိုင်ပါသည်။">
           You always know which stage your project is in and what comes next.
         </p>
       </div>
 
-      <ol class="steps reveal">
-        <li class="step">
-          <span class="step__num">01</span>
-          <h3 data-en="Discuss" data-my="ဆွေးနွေးခြင်း">Discuss</h3>
-          <p data-en="Understand your needs and business requirements." data-my="သင့်လိုအပ်ချက်နှင့် business requirement များကို နားလည်အောင် ဆွေးနွေးပါသည်။">Understand your needs and business requirements.</p>
+      <ol class="reveal steps-line list-none m-0 p-0 grid grid-cols-6 gap-4 relative max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1">
+        <li class="relative z-10 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg px-4 py-6 shadow-s1">
+          <span class="w-10 h-10 rounded-full grid place-items-center bg-brand text-white text-sm font-extrabold shadow-[0_0_0_4px_#fff] mb-6">01</span>
+          <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Discuss" data-my="ဆွေးနွေးခြင်း">Discuss</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.65]" data-en="Understand your needs and business requirements." data-my="သင့်လိုအပ်ချက်နှင့် business requirement များကို နားလည်အောင် ဆွေးနွေးပါသည်။">Understand your needs and business requirements.</p>
         </li>
-        <li class="step">
-          <span class="step__num">02</span>
-          <h3 data-en="Plan" data-my="စီစဉ်ခြင်း">Plan</h3>
-          <p data-en="Define the required pages, functions, data and technical approach." data-my="လိုအပ်သော page များ၊ function များ၊ data နှင့် technical approach ကို သတ်မှတ်ပါသည်။">Define the required pages, functions, data and technical approach.</p>
+        <li class="relative z-10 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg px-4 py-6 shadow-s1">
+          <span class="w-10 h-10 rounded-full grid place-items-center bg-brand text-white text-sm font-extrabold shadow-[0_0_0_4px_#fff] mb-6">02</span>
+          <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Plan" data-my="စီစဉ်ခြင်း">Plan</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.65]" data-en="Define the required pages, functions, data and technical approach." data-my="လိုအပ်သော page များ၊ function များ၊ data နှင့် technical approach ကို သတ်မှတ်ပါသည်။">Define the required pages, functions, data and technical approach.</p>
         </li>
-        <li class="step">
-          <span class="step__num">03</span>
-          <h3 data-en="Design" data-my="ဒီဇိုင်း ရေးဆွဲခြင်း">Design</h3>
-          <p data-en="Create the interface and user experience." data-my="Interface နှင့် user experience ကို ဖန်တီးပါသည်။">Create the interface and user experience.</p>
+        <li class="relative z-10 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg px-4 py-6 shadow-s1">
+          <span class="w-10 h-10 rounded-full grid place-items-center bg-brand text-white text-sm font-extrabold shadow-[0_0_0_4px_#fff] mb-6">03</span>
+          <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Design" data-my="ဒီဇိုင်း ရေးဆွဲခြင်း">Design</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.65]" data-en="Create the interface and user experience." data-my="Interface နှင့် user experience ကို ဖန်တီးပါသည်။">Create the interface and user experience.</p>
         </li>
-        <li class="step">
-          <span class="step__num">04</span>
-          <h3 data-en="Develop" data-my="တည်ဆောက်ခြင်း">Develop</h3>
-          <p data-en="Build the website or business system." data-my="Website သို့မဟုတ် business system ကို တည်ဆောက်ပါသည်။">Build the website or business system.</p>
+        <li class="relative z-10 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg px-4 py-6 shadow-s1">
+          <span class="w-10 h-10 rounded-full grid place-items-center bg-brand text-white text-sm font-extrabold shadow-[0_0_0_4px_#fff] mb-6">04</span>
+          <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Develop" data-my="တည်ဆောက်ခြင်း">Develop</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.65]" data-en="Build the website or business system." data-my="Website သို့မဟုတ် business system ကို တည်ဆောက်ပါသည်။">Build the website or business system.</p>
         </li>
-        <li class="step">
-          <span class="step__num">05</span>
-          <h3 data-en="Test" data-my="စမ်းသပ်ခြင်း">Test</h3>
-          <p data-en="Check functionality, responsiveness, data handling and usability." data-my="Functionality၊ responsiveness၊ data handling နှင့် usability ကို စစ်ဆေးပါသည်။">Check functionality, responsiveness, data handling and usability.</p>
+        <li class="relative z-10 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg px-4 py-6 shadow-s1">
+          <span class="w-10 h-10 rounded-full grid place-items-center bg-brand text-white text-sm font-extrabold shadow-[0_0_0_4px_#fff] mb-6">05</span>
+          <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Test" data-my="စမ်းသပ်ခြင်း">Test</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.65]" data-en="Check functionality, responsiveness, data handling and usability." data-my="Functionality၊ responsiveness၊ data handling နှင့် usability ကို စစ်ဆေးပါသည်။">Check functionality, responsiveness, data handling and usability.</p>
         </li>
-        <li class="step">
-          <span class="step__num">06</span>
-          <h3 data-en="Launch" data-my="ထုတ်လွှင့်ခြင်း">Launch</h3>
-          <p data-en="Deploy the completed project and provide the required access or link." data-my="ပြီးစီးသော project ကို deploy လုပ်ပြီး လိုအပ်သော access သို့မဟုတ် link ကို ပေးအပ်ပါသည်။">Deploy the completed project and provide the required access or link.</p>
+        <li class="relative z-10 bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg px-4 py-6 shadow-s1">
+          <span class="w-10 h-10 rounded-full grid place-items-center bg-brand text-white text-sm font-extrabold shadow-[0_0_0_4px_#fff] mb-6">06</span>
+          <h3 class="text-[17px] font-bold text-ink mb-1" data-en="Launch" data-my="ထုတ်လွှင့်ခြင်း">Launch</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.65]" data-en="Deploy the completed project and provide the required access or link." data-my="ပြီးစီးသော project ကို deploy လုပ်ပြီး လိုအပ်သော access သို့မဟုတ် link ကို ပေးအပ်ပါသည်။">Deploy the completed project and provide the required access or link.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ==================== TECHNOLOGY ==================== -->
-  <section class="section section--alt" id="technology" aria-labelledby="tech-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-en="Technology" data-my="နည်းပညာ">Technology</span>
-        <h2 id="tech-title"
-            data-en="Chosen for the job — not for the label."
-            data-my="အလုပ်အတွက် ရွေးချယ်သည် — အမည်အတွက် မဟုတ်ပါ။">
-          Chosen for the job — not for the label.
-        </h2>
-        <p data-en="Technology is a supporting detail. The right solution for your requirements and budget always comes first."
-           data-my="နည်းပညာသည် အထောက်အကူ ပြုသည့် အသေးစိတ်သာဖြစ်သည်။ သင့်လိုအပ်ချက်နှင့် budget အတွက် သင့်လျော်သော solution က အမြဲ ရှေးရှေးတွင် ရှိသည်။">
-          Technology is a supporting detail. The right solution for your requirements and budget always comes first.
-        </p>
-      </div>
+<!-- ==================== TECHNOLOGY ==================== -->
+<section class="py-24 relative bg-gradient-to-b from-[#F5F7FA] to-[#EEF2F7]" id="technology" aria-labelledby="tech-title">
+  <div class="w-full max-w-container mx-auto px-6">
 
-      <div class="tech-grid reveal">
-        <div class="tech-cat">
-          <div class="tech-cat__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Section Head -->
+    <div class="reveal max-w-[780px] mb-12">
+      <span class="inline-flex items-center gap-2.5 text-base font-bold tracking-[.08em] uppercase text-brand mb-3 leading-snug eyebrow"
+            data-en="Technology" data-my="နည်းပညာ">Technology</span>
+      <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+          id="tech-title"
+          data-en="Chosen for the job — not for the label."
+          data-my="အလုပ်အတွက် ရွေးချယ်သည် — အမည်အတွက် မဟုတ်ပါ။">
+        Chosen for the job — not for the label.
+      </h2>
+      <p class="text-body text-[18px] m-0 leading-[1.75]"
+         data-en="Click any technology to see how we use it. Tell us which language or tool you want to work with — we'll build around your choice."
+         data-my="မည်သည့် နည်းပညာကိုမဆို click လုပ်ပြီး ကျွန်ုပ်တို့ ဘယ်လို သုံးသည်ကို ကြည့်ပါ။ သင်သုံးချင်တဲ့ language သို့မဟုတ် tool ကို ပြောပြပါ — သင့်ရွေးချယ်မှုအတိုင်း တည်ဆောက်ပေးမယ်။">
+        Click any technology to see how we use it. Tell us which language or tool you want to work with — we'll build around your choice.
+      </p>
+    </div>
+
+    <!-- ===== Groups Row (4 horizontal, equal height) ===== -->
+    <div class="reveal grid grid-cols-4 gap-4 mb-8 items-start max-lg:grid-cols-2 max-md:grid-cols-1" id="techGrid" role="tablist" aria-label="Technologies">
+
+      <!-- ================= FRONTEND ================= -->
+      <div class="tech-group" data-cat="frontend">
+        <div class="tech-group__head">
+          <span class="tech-group__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>
             </svg>
+          </span>
+          <div>
+            <h3 class="tech-group__title" data-en="Frontend" data-my="Frontend">Frontend</h3>
+            <p class="tech-group__sub" data-en="UI &amp; interaction" data-my="UI နှင့် interaction">UI &amp; interaction</p>
           </div>
-          <h3 data-en="Frontend" data-my="Frontend">Frontend</h3>
-          <ul class="tech-chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
         </div>
-        <div class="tech-cat">
-          <div class="tech-cat__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="tech-card" data-tech="html" role="tab" aria-selected="true">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">HTML5</span>
+              <span class="tech-card__role">Markup</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="css" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">CSS3</span>
+              <span class="tech-card__role">Styling</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="js" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">JavaScript</span>
+              <span class="tech-card__role">Logic</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="react" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">React</span>
+              <span class="tech-card__role">UI apps</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="tailwind" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Tailwind</span>
+              <span class="tech-card__role">Utility CSS</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="bootstrap" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Bootstrap</span>
+              <span class="tech-card__role">Rapid UI</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= BACKEND ================= -->
+      <div class="tech-group" data-cat="backend">
+        <div class="tech-group__head">
+          <span class="tech-group__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="6" rx="2"/>
               <rect x="3" y="14" width="18" height="6" rx="2"/>
               <path d="M7 7h.01M7 17h.01"/>
             </svg>
+          </span>
+          <div>
+            <h3 class="tech-group__title" data-en="Backend" data-my="Backend">Backend</h3>
+            <p class="tech-group__sub" data-en="Server logic &amp; APIs" data-my="Server logic နှင့် API">Server logic &amp; APIs</p>
           </div>
-          <h3 data-en="Backend" data-my="Backend">Backend</h3>
-          <ul class="tech-chips"><li>PHP</li><li>Server-side logic</li></ul>
         </div>
-        <div class="tech-cat">
-          <div class="tech-cat__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="tech-card" data-tech="php" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">PHP</span>
+              <span class="tech-card__role">Server-side</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="node" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Node.js</span>
+              <span class="tech-card__role">API</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="python" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Python</span>
+              <span class="tech-card__role">Scripts</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="laravel" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Laravel</span>
+              <span class="tech-card__role">PHP framework</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= DATABASE ================= -->
+      <div class="tech-group" data-cat="database">
+        <div class="tech-group__head">
+          <span class="tech-group__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <ellipse cx="12" cy="6" rx="8" ry="3"/>
               <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/>
               <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
             </svg>
+          </span>
+          <div>
+            <h3 class="tech-group__title" data-en="Database" data-my="Database">Database</h3>
+            <p class="tech-group__sub" data-en="Storage &amp; queries" data-my="Storage နှင့် query">Storage &amp; queries</p>
           </div>
-          <h3 data-en="Database" data-my="Database">Database</h3>
-          <ul class="tech-chips"><li>SQL</li><li>MySQL</li></ul>
         </div>
-        <div class="tech-cat">
-          <div class="tech-cat__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="tech-card" data-tech="sql" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">MySQL</span>
+              <span class="tech-card__role">Relational</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="postgres" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">PostgreSQL</span>
+              <span class="tech-card__role">Advanced DB</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="sqlite" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">SQLite</span>
+              <span class="tech-card__role">Local DB</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="firebase" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Firebase</span>
+              <span class="tech-card__role">Cloud data</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= HOSTING ================= -->
+      <div class="tech-group" data-cat="hosting">
+        <div class="tech-group__head">
+          <span class="tech-group__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.7A4 4 0 0 0 6 19Z"/>
               <path d="m12 12 .5 4M12 8v.5"/>
             </svg>
+          </span>
+          <div>
+            <h3 class="tech-group__title" data-en="Hosting" data-my="Hosting">Hosting</h3>
+            <p class="tech-group__sub" data-en="Deployment &amp; CDN" data-my="Deployment နှင့် CDN">Deployment &amp; CDN</p>
           </div>
-          <h3 data-en="Deployment" data-my="Deployment">Deployment</h3>
-          <ul class="tech-chips"><li>GitHub Pages</li><li>Cloudflare</li><li>Paid hosting</li></ul>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="tech-card" data-tech="github" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">GitHub</span>
+              <span class="tech-card__role">Static host</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="cloudflare" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Cloudflare</span>
+              <span class="tech-card__role">CDN / SSL</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="vercel" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Vercel</span>
+              <span class="tech-card__role">Frontend host</span>
+            </span>
+          </button>
+
+          <button type="button" class="tech-card" data-tech="paid" role="tab" aria-selected="false">
+            <span class="tech-ico" aria-hidden="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="" loading="lazy">
+            </span>
+            <span class="min-w-0">
+              <span class="tech-card__name">Paid Host</span>
+              <span class="tech-card__role">VPS / Server</span>
+            </span>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ==================== DEPLOYMENT ==================== -->
-  <section class="section section--blue" id="deployment" aria-labelledby="deploy-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow"
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="reveal bg-white/80 backdrop-blur-xl border border-line/90 rounded-xl p-8 shadow-s2 max-md:p-6" id="techDetail" role="tabpanel" aria-live="polite">
+      <!-- Content injected by JS -->
+    </div>
+
+    <p class="mt-6 text-[15px] text-muted leading-[1.7]"
+       data-en="Want to work with a specific language or tool? Mention it when you contact us — we'll tell you honestly whether it fits your project."
+       data-my="သတ်မှတ်ထားသော language သို့မဟုတ် tool နဲ့ အလုပ်လုပ်ချင်ပါသလား? ဆက်သွယ်သည့်အခါ ဖော်ပြပေးပါ — သင့် project နှင့် သင့်လျော်/မသင့်လျော် ရိုးသားစွာ ပြောပြပါမည်။">
+      Want to work with a specific language or tool? Mention it when you contact us — we'll tell you honestly whether it fits your project.
+    </p>
+
+  </div>
+</section>
+
+  <!-- ==================== DEPLOYMENT (Paid Hosting consolidates server/hosting) ==================== -->
+  <section class="py-24 relative bg-gradient-to-b from-paper-blue to-[#EFF4FF]" id="deployment" aria-labelledby="deploy-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal max-w-[780px] mb-12">
+        <span class="inline-flex items-center gap-2.5 text-sm font-bold tracking-[.1em] uppercase text-brand mb-3 leading-snug eyebrow"
               data-en="Deployment &amp; Hosting Approach" data-my="Deployment နှင့် Hosting ချဉ်းကပ်ပုံ">Deployment &amp; Hosting Approach</span>
-        <h2 id="deploy-title"
+        <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+            id="deploy-title"
             data-en="Three deployment paths. One clear choice for each project."
             data-my="Deployment လမ်းကြောင်း သုံးမျိုး။ Project တစ်ခုစီအတွက် ရှင်းလင်းသော ရွေးချယ်မှု တစ်ခု။">
           Three deployment paths. One clear choice for each project.
         </h2>
-        <p data-en="The right deployment depends on the project type and the customer's budget. We help you select and configure it as part of the project."
+        <p class="text-body text-[18px] m-0 leading-[1.75]"
+           data-en="The right deployment depends on the project type and the customer's budget. We help you select and configure it as part of the project."
            data-my="မှန်ကန်သော deployment သည် project အမျိုးအစားနှင့် customer ၏ budget အပေါ် မူတည်သည်။ Project ၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် ရွေးချယ်ခြင်းနှင့် ပြင်ဆင်ခြင်းကို ကူညီဆောင်ရွက်ပေးပါသည်။">
           The right deployment depends on the project type and the customer's budget. We help you select and configure it as part of the project.
         </p>
       </div>
 
-      <div class="deploy-grid reveal">
-        <div class="deploy">
-          <span class="deploy__label"
+      <div class="reveal grid grid-cols-3 gap-6 max-lg:grid-cols-1 max-lg:max-w-[640px]">
+        <!-- Path 1: Budget -->
+        <div class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg p-8 flex flex-col gap-3 shadow-s1 hover:-translate-y-0.5 hover:shadow-s2 transition-all">
+          <span class="text-[13px] font-bold tracking-[.12em] uppercase text-muted"
                 data-en="For Simple Websites" data-my="ရိုးရှင်းသော Website များအတွက်">For Simple Websites</span>
-          <h3 data-en="Budget Deployment" data-my="Budget Deployment">Budget Deployment</h3>
-          <p data-en="Suitable when the customer wants to minimise hosting costs."
+          <h3 class="text-xl font-bold text-ink mb-1" data-en="Budget Deployment" data-my="Budget Deployment">Budget Deployment</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.7]"
+             data-en="Suitable when the customer wants to minimise hosting costs."
              data-my="Customer က hosting ကုန်ကျစရိတ်ကို အနည်းဆုံးဖြစ်စေလိုသည့်အခါ သင့်လျော်သည်။">
             Suitable when the customer wants to minimise hosting costs.
           </p>
-          <ul>
-            <li data-en="GitHub Pages or similar free static hosting"
+          <ul class="list-none mt-3 mx-0 mb-0 p-0">
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line first:border-t-0 first:pt-0"
+                data-en="GitHub Pages or similar free static hosting"
                 data-my="GitHub Pages သို့မဟုတ် အလားတူ အခမဲ့ static hosting">
               GitHub Pages or similar free static hosting
             </li>
-            <li data-en=".com domain optional" data-my=".com domain ရွေးချယ်နိုင်သည်">.com domain optional</li>
-            <li data-en="Best for profiles and simple business websites"
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line"
+                data-en=".com domain optional" data-my=".com domain ရွေးချယ်နိုင်သည်">.com domain optional</li>
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line"
+                data-en="Best for profiles and simple business websites"
                 data-my="Profile များနှင့် ရိုးရှင်းသော business website များအတွက် အကောင်းဆုံး">
               Best for profiles and simple business websites
             </li>
           </ul>
         </div>
-        <div class="deploy deploy--feature">
-          <span class="deploy__label"
+
+        <!-- Path 2: Professional -->
+        <div class="bg-white/70 backdrop-blur-xl border border-brand rounded-lg p-8 flex flex-col gap-3 shadow-[0_0_0_3px_#EFF6FF,0_4px_14px_rgba(15,23,42,.06)] hover:-translate-y-0.5 transition-all">
+          <span class="text-[13px] font-bold tracking-[.12em] uppercase text-brand"
                 data-en="For Professional Presence" data-my="Professional Presence အတွက်">For Professional Presence</span>
-          <h3 data-en="Professional Deployment" data-my="Professional Deployment">Professional Deployment</h3>
-          <p data-en="Suitable when the customer wants a stronger, more established web presence."
+          <h3 class="text-xl font-bold text-ink mb-1" data-en="Professional Deployment" data-my="Professional Deployment">Professional Deployment</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.7]"
+             data-en="Suitable when the customer wants a stronger, more established web presence."
              data-my="ပိုမိုခိုင်မာပြီး တည်ရှိပြီးသား web presence ကို customer က လိုချင်သည့်အခါ သင့်လျော်သည်။">
             Suitable when the customer wants a stronger, more established web presence.
           </p>
-          <ul>
-            <li data-en="Custom .com domain" data-my="Custom .com domain">Custom .com domain</li>
-            <li data-en="Paid hosting" data-my="Paid hosting">Paid hosting</li>
-            <li data-en="Suitable for business websites" data-my="Business website များအတွက် သင့်လျော်သည်">Suitable for business websites</li>
+          <ul class="list-none mt-3 mx-0 mb-0 p-0">
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line first:border-t-0 first:pt-0"
+                data-en="Custom .com domain" data-my="Custom .com domain">Custom .com domain</li>
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line"
+                data-en="Paid hosting" data-my="Paid hosting">Paid hosting</li>
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line"
+                data-en="Suitable for business websites" data-my="Business website များအတွက် သင့်လျော်သည်">Suitable for business websites</li>
           </ul>
         </div>
-        <div class="deploy">
-          <span class="deploy__label"
+
+        <!-- Path 3: Server & DB (inside Paid Hosting) -->
+        <div class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg p-8 flex flex-col gap-3 shadow-s1 hover:-translate-y-0.5 hover:shadow-s2 transition-all">
+          <span class="text-[13px] font-bold tracking-[.12em] uppercase text-muted"
                 data-en="For Backend Systems" data-my="Backend System များအတွက်">For Backend Systems</span>
-          <h3 data-en="Server &amp; Database" data-my="Server နှင့် Database">Server &amp; Database</h3>
-          <p data-en="Required for POS and business management systems with real data."
-             data-my="အမှန်တကယ် data ဖြင့် POS နှင့် business management system များအတွက် လိုအပ်သည်။">
-            Required for POS and business management systems with real data.
+          <h3 class="text-xl font-bold text-ink mb-1" data-en="Paid Hosting + Server &amp; Database" data-my="Paid Hosting + Server နှင့် Database">Paid Hosting + Server &amp; Database</h3>
+          <p class="text-[15px] text-body m-0 leading-[1.7]"
+             data-en="Required for POS and business management systems with real data. Server, hosting and database are provisioned under paid hosting."
+             data-my="အမှန်တကယ် data ဖြင့် POS နှင့် business management system များအတွက် လိုအပ်သည်။ Server၊ hosting နှင့် database တို့ကို paid hosting အောက်တွင် ထောက်ပံ့ပေးပါသည်။">
+            Required for POS and business management systems with real data. Server, hosting and database are provisioned under paid hosting.
           </p>
-          <ul>
-            <li data-en="Backend + SQL database" data-my="Backend + SQL database">Backend + SQL database</li>
-            <li data-en="Appropriate paid hosting / server" data-my="သင့်လျော်သော paid hosting / server">Appropriate paid hosting / server</li>
-            <li data-en="Spec depends on the system scope" data-my="System scope အပေါ် မူတည်၍ spec သတ်မှတ်သည်">Spec depends on the system scope</li>
+          <ul class="list-none mt-3 mx-0 mb-0 p-0">
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line first:border-t-0 first:pt-0"
+                data-en="Backend + SQL database" data-my="Backend + SQL database">Backend + SQL database</li>
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line"
+                data-en="Paid hosting / server (appropriate spec)" data-my="Paid hosting / server (သင့်လျော်သော spec)">Paid hosting / server (appropriate spec)</li>
+            <li class="deploy-li flex gap-2 text-[15px] text-ink-2 py-2 leading-[1.65] border-t border-line"
+                data-en="Spec depends on the system scope" data-my="System scope အပေါ် မူတည်၍ spec သတ်မှတ်သည်">Spec depends on the system scope</li>
           </ul>
         </div>
       </div>
 
-      <p class="disclaimer reveal"
+      <p class="reveal mt-8 p-6 bg-paper-blue/90 border border-brand-soft2 rounded-lg text-body text-[15px] leading-[1.75]"
          data-en="Note: Profile Craft is not a domain registrar or hosting provider. Where a project requires a domain or hosting, we assist with selecting, purchasing, configuring and deploying using suitable third-party services — as part of project delivery."
          data-my="မှတ်ချက် — Profile Craft သည် domain registrar သို့မဟုတ် hosting provider မဟုတ်ပါ။ Project တစ်ခုတွင် domain သို့မဟုတ် hosting လိုအပ်ပါက သင့်လျော်သော ပြင်ပ service များကို အသုံးပြု၍ ရွေးချယ်ခြင်း၊ ဝယ်ယူခြင်း၊ configure လုပ်ခြင်းနှင့် deploy လုပ်ခြင်းတို့ကို project delivery ၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် ကူညီဆောင်ရွက်ပေးပါသည်။">
         Note: Profile Craft is not a domain registrar or hosting provider. Where a project requires a domain or hosting, we assist with selecting, purchasing, configuring and deploying using suitable third-party services — as part of project delivery.
@@ -1344,72 +1070,90 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
   </section>
 
   <!-- ==================== FAQ ==================== -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="container">
-      <div class="section-head section-head--center reveal">
-        <span class="eyebrow"
+  <section class="py-24 relative bg-gradient-to-b from-white to-[#FAFBFC]" id="faq" aria-labelledby="faq-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal max-w-[780px] mx-auto text-center mb-12">
+        <span class="inline-flex items-center gap-2.5 text-sm font-bold tracking-[.1em] uppercase text-brand mb-3 leading-snug eyebrow"
               data-en="Common Questions" data-my="အမေးများသော မေးခွန်းများ">Common Questions</span>
-        <h2 id="faq-title"
+        <h2 class="text-ink mb-4 font-bold leading-[1.2] tracking-[-.028em] text-[clamp(1.65rem,3.2vw,2.5rem)]"
+            id="faq-title"
             data-en="Answers to what customers usually ask."
             data-my="Customer များ အများအားဖြင့် မေးလေ့ရှိသည့် မေးခွန်းများ၏ အဖြေများ။">
           Answers to what customers usually ask.
         </h2>
       </div>
 
-      <div class="faq reveal">
-        <details>
-          <summary data-en="What is the difference between a Business Website and a POS?"
+      <div class="reveal max-w-[880px] mx-auto faq">
+        <details class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg mb-3 overflow-hidden shadow-s1 transition-all">
+          <summary class="cursor-pointer px-6 py-5 font-semibold text-ink text-[17px] flex justify-between gap-4 items-center leading-snug list-none"
+                   data-en="What is the difference between a Business Website and a POS?"
                    data-my="Business Website နှင့် POS အကြား ကွာခြားချက် ဘာလဲ?">
             What is the difference between a Business Website and a POS?
           </summary>
-          <p class="faq__answer"
+          <p class="px-6 pb-5 m-0 text-body text-[17px] leading-[1.75] max-w-[72ch]"
              data-en="A Business Website is customer-facing — it helps customers see and understand your business online. A POS / Business Management System is internal — it is used by owners, managers and staff to manage sales, orders, products, inventory and reports."
              data-my="Business Website သည် customer-facing ဖြစ်သည် — customer များအတွက် သင့်လုပ်ငန်းကို online တွင် မြင်နိုင်၊ နားလည်နိုင်ရန် ကူညီပေးသည်။ POS / Business Management System သည် internal ဖြစ်သည် — owner၊ manager နှင့် staff များက Sales၊ Orders၊ Products၊ Inventory နှင့် Reports များကို manage လုပ်ရန် အသုံးပြုသည်။">
             A Business Website is customer-facing — it helps customers see and understand your business online. A POS / Business Management System is internal — it is used by owners, managers and staff to manage sales, orders, products, inventory and reports.
           </p>
         </details>
-        <details>
-          <summary data-en="Can I start with a low-cost deployment?"
+        <details class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg mb-3 overflow-hidden shadow-s1 transition-all">
+          <summary class="cursor-pointer px-6 py-5 font-semibold text-ink text-[17px] flex justify-between gap-4 items-center leading-snug list-none"
+                   data-en="Can I start with a low-cost deployment?"
                    data-my="ကုန်ကျစရိတ် နည်းသော deployment ဖြင့် စတင်နိုင်ပါသလား?">
             Can I start with a low-cost deployment?
           </summary>
-          <p class="faq__answer"
+          <p class="px-6 pb-5 m-0 text-body text-[17px] leading-[1.75] max-w-[72ch]"
              data-en="Yes. Static or customer-facing websites may use free hosting options such as GitHub Pages when appropriate. This is a good fit for profiles and simple business websites."
              data-my="ရပါသည်။ Static သို့မဟုတ် customer-facing website များအတွက် GitHub Pages ကဲ့သို့ အခမဲ့ hosting ရွေးချယ်စရာများကို သင့်လျော်သလို အသုံးပြုနိုင်ပါသည်။ Profile များနှင့် ရိုးရှင်းသော business website များအတွက် သင့်လျော်ပါသည်။">
             Yes. Static or customer-facing websites may use free hosting options such as GitHub Pages when appropriate. This is a good fit for profiles and simple business websites.
           </p>
         </details>
-        <details>
-          <summary data-en="Do I need a .com domain?"
+        <details class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg mb-3 overflow-hidden shadow-s1 transition-all">
+          <summary class="cursor-pointer px-6 py-5 font-semibold text-ink text-[17px] flex justify-between gap-4 items-center leading-snug list-none"
+                   data-en="Do I need a .com domain?"
                    data-my=".com domain လိုအပ်ပါသလား?">
             Do I need a .com domain?
           </summary>
-          <p class="faq__answer"
+          <p class="px-6 pb-5 m-0 text-body text-[17px] leading-[1.75] max-w-[72ch]"
              data-en="Not necessarily. It depends on the project and the customer's requirements. A .com domain is recommended for professional business presences, but it is optional for budget deployments."
              data-my="မဖြစ်မနေ မလိုအပ်ပါ။ Project နှင့် customer ၏ လိုအပ်ချက်အပေါ် မူတည်သည်။ Professional business presence အတွက် .com domain ကို အကြံပြုပါသည်၊ သို့သော် budget deployment များအတွက် ရွေးချယ်နိုင်သည်။">
             Not necessarily. It depends on the project and the customer's requirements. A .com domain is recommended for professional business presences, but it is optional for budget deployments.
           </p>
         </details>
-        <details>
-          <summary data-en="Can Profile Craft build a custom system?"
+        <details class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg mb-3 overflow-hidden shadow-s1 transition-all">
+          <summary class="cursor-pointer px-6 py-5 font-semibold text-ink text-[17px] flex justify-between gap-4 items-center leading-snug list-none"
+                   data-en="Can Profile Craft build a custom system?"
                    data-my="Profile Craft က custom system တည်ဆောက်ပေးနိုင်ပါသလား?">
             Can Profile Craft build a custom system?
           </summary>
-          <p class="faq__answer"
+          <p class="px-6 pb-5 m-0 text-body text-[17px] leading-[1.75] max-w-[72ch]"
              data-en="Yes, if the required functions and technical scope are suitable for the project. We will discuss the modules, data and infrastructure needed before confirming the build."
              data-my="လိုအပ်သော function များနှင့် technical scope သည် project အတွက် သင့်လျော်ပါက ရပါသည်။ တည်ဆောက်မှု မအတည်ပြုမီ လိုအပ်သော module များ၊ data နှင့် infrastructure ကို ဆွေးနွေးပါမည်။">
             Yes, if the required functions and technical scope are suitable for the project. We will discuss the modules, data and infrastructure needed before confirming the build.
           </p>
         </details>
-        <details>
-          <summary data-en="Can a Profile Website have functions?"
+        <details class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg mb-3 overflow-hidden shadow-s1 transition-all">
+          <summary class="cursor-pointer px-6 py-5 font-semibold text-ink text-[17px] flex justify-between gap-4 items-center leading-snug list-none"
+                   data-en="Can a Profile Website have functions?"
                    data-my="Profile Website တွင် function များ ထည့်နိုင်ပါသလား?">
             Can a Profile Website have functions?
           </summary>
-          <p class="faq__answer"
+          <p class="px-6 pb-5 m-0 text-body text-[17px] leading-[1.75] max-w-[72ch]"
              data-en="Yes. Depending on requirements, a profile can include interactive or data-driven functions such as appointment booking, schedules or service listings. Advanced features are project-dependent — they are not included by default."
              data-my="ရပါသည်။ လိုအပ်ချက်အပေါ် မူတည်၍ profile တွင် appointment booking၊ schedule သို့မဟုတ် service listing များ ကဲ့သို့ interactive သို့မဟုတ် data-driven function များ ထည့်နိုင်ပါသည်။ အဆင့်မြင့် feature များသည် project အပေါ် မူတည်သည် — ပုံမှန်အားဖြင့် မပါဝင်ပါ။">
             Yes. Depending on requirements, a profile can include interactive or data-driven functions such as appointment booking, schedules or service listings. Advanced features are project-dependent — they are not included by default.
+          </p>
+        </details>
+        <details class="bg-white/70 backdrop-blur-xl border border-line/90 rounded-lg mb-3 overflow-hidden shadow-s1 transition-all">
+          <summary class="cursor-pointer px-6 py-5 font-semibold text-ink text-[17px] flex justify-between gap-4 items-center leading-snug list-none"
+                   data-en="Can I choose which programming language or tool is used?"
+                   data-my="ဘယ် programming language သို့မဟုတ် tool သုံးမလဲဆိုတာ ကျွန်ုပ် ရွေးချယ်နိုင်ပါသလား?">
+            Can I choose which programming language or tool is used?
+          </summary>
+          <p class="px-6 pb-5 m-0 text-body text-[17px] leading-[1.75] max-w-[72ch]"
+             data-en="Yes. Tell us which language, framework or tool you want to work with, and we'll build around your choice where technically suitable. If it doesn't fit your project, we'll explain why and suggest a better option."
+             data-my="ရပါသည်။ သင်သုံးချင်တဲ့ language၊ framework သို့မဟုတ် tool ကို ပြောပြပါ။ နည်းပညာအရ သင့်လျော်ပါက သင့်ရွေးချယ်မှုအတိုင်း တည်ဆောက်ပေးမယ်။ သင့် project နှင့် မကိုက်ညီပါက ဘာကြောင့်ဆိုတာ ရှင်းပြပြီး ပိုကောင်းသော option ကို အကြံပြုပါမည်။">
+            Yes. Tell us which language, framework or tool you want to work with, and we'll build around your choice where technically suitable. If it doesn't fit your project, we'll explain why and suggest a better option.
           </p>
         </details>
       </div>
@@ -1417,24 +1161,26 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
   </section>
 
   <!-- ==================== FINAL CTA ==================== -->
-  <section class="section section--alt" id="contact" aria-labelledby="cta-title">
-    <div class="container">
-      <div class="cta reveal">
-        <div>
-          <h2 id="cta-title"
+  <section class="py-24 relative bg-gradient-to-b from-[#F5F7FA] to-[#EEF2F7]" id="contact" aria-labelledby="cta-title">
+    <div class="w-full max-w-container mx-auto px-6">
+      <div class="reveal bg-gradient-to-br from-ink to-ink-2 text-slate-300 rounded-2xl p-16 grid grid-cols-[minmax(0,1fr)_auto] gap-8 items-center relative overflow-hidden shadow-s3 border border-white/5 max-md:grid-cols-1 max-md:p-8">
+        <div class="relative">
+          <h2 class="text-white mb-3 font-bold text-[clamp(1.65rem,3.2vw,2.5rem)] leading-[1.2]"
+              id="cta-title"
               data-en="Have a project in mind?"
               data-my="Project တစ်ခု စိတ်ထဲရှိပါသလား?">Have a project in mind?</h2>
-          <p data-en="Tell us what you need and we can help define the right digital solution for your project."
+          <p class="text-slate-300 m-0 max-w-[56ch] leading-[1.75] text-[17px]"
+             data-en="Tell us what you need and we can help define the right digital solution for your project."
              data-my="သင်လိုအပ်သည်ကို ပြောပြပါ။ သင့် project အတွက် သင့်လျော်သော digital solution ကို သတ်မှတ်ရန် ကူညီပေးပါမည်။">
             Tell us what you need and we can help define the right digital solution for your project.
           </p>
         </div>
-        <div class="cta__actions">
-          <a class="btn btn--primary btn--lg"
+        <div class="flex flex-wrap gap-3 relative max-sm:flex-col">
+          <a class="inline-flex items-center justify-center gap-2 font-sans text-[17px] font-semibold px-6 py-4 rounded-sm bg-white text-ink shadow-[0_10px_30px_-10px_rgba(255,255,255,.35)] hover:bg-slate-100 transition-all"
              href="https://t.me/profilecraft" target="_blank" rel="noopener"
              data-en="Contact Profile Craft" data-my="Profile Craft ကို ဆက်သွယ်ရန်">Contact Profile Craft</a>
-          <a class="btn btn--outline btn--lg" href="#services"
-             data-en="Explore Services" data-my="ဝန်ဆောင်မှုများ ကြည့်ရှုရန်">Explore Services</a>
+          <a class="inline-flex items-center justify-center gap-2 font-sans text-[17px] font-semibold px-6 py-4 rounded-sm bg-transparent text-white border border-white/30 hover:border-white hover:bg-white/5 transition-all"
+             href="#services" data-en="Explore Services" data-my="ဝန်ဆောင်မှုများ ကြည့်ရှုရန်">Explore Services</a>
         </div>
       </div>
     </div>
@@ -1443,71 +1189,65 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
 </main>
 
 <!-- ==================== FOOTER ==================== -->
-<footer class="ftr">
-  <div class="container">
-    <div class="ftr__top">
-      <div class="ftr__brand">
-        <a class="brand" href="/Renovation/hubpage.html" aria-label="Profile Craft — Home">
-          <img src="../img/logoCrop.png" alt="ProfileCraft Logo"
-               class="logo-img" width="32" height="32">
-          <span class="brand__name">Profile<span style="color:#7FA6FF">Craft</span></span>
+<footer class="bg-[#0B1324] text-[#B8C4D6] pt-16 pb-12 mt-24 border-t border-white/5">
+  <div class="w-full max-w-container mx-auto px-6">
+    <div class="grid grid-cols-[1.6fr_repeat(3,1fr)] gap-8 pb-12 border-b border-white/10 max-md:grid-cols-2 max-sm:grid-cols-1">
+      <div class="max-md:col-span-full">
+        <a class="flex items-center gap-2.5 text-ink" href="/Renovation/hubpage.html" aria-label="Profile Craft — Home">
+          <img src="../img/logoCrop.png" alt="ProfileCraft Logo" class="w-8 h-8 object-contain" width="32" height="32">
+          <span class="font-extrabold text-lg tracking-tight text-white">Profile<span style="color:#7FA6FF">Craft</span></span>
         </a>
-        <p data-en="Profile Craft builds professional profile websites, business websites and custom POS / business management systems for individuals and small businesses."
+        <p class="text-[15px] mt-4 max-w-[40ch] text-[#B8C4D6] leading-[1.75]"
+           data-en="Profile Craft builds professional profile websites, business websites and custom POS / business management systems for individuals and small businesses."
            data-my="Profile Craft သည် တစ်ဦးချင်းနှင့် အသေးစား လုပ်ငန်းများအတွက် professional profile website များ၊ business website များ နှင့် custom POS / business management system များကို တည်ဆောက်ပေးပါသည်။">
           Profile Craft builds professional profile websites, business websites and custom POS / business management systems for individuals and small businesses.
         </p>
       </div>
 
       <div>
-        <h4 data-en="Services" data-my="ဝန်ဆောင်မှုများ">Services</h4>
-        <ul>
-          <li><a href="../profile-service.html"
-                 data-en="Personal Profile" data-my="Personal Profile">Personal Profile</a></li>
-          <li><a href="../business-page-service.html"
-                 data-en="Business Website" data-my="Business Website">Business Website</a></li>
-          <li><a href="../pos-system-service.html"
-                 data-en="POS / Business System" data-my="POS / Business System">POS / Business System</a></li>
+        <h4 class="text-white text-[13px] uppercase tracking-[.12em] mb-4" data-en="Services" data-my="ဝန်ဆောင်မှုများ">Services</h4>
+        <ul class="list-none m-0 p-0">
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="../profile-service.html" data-en="Personal Profile" data-my="Personal Profile">Personal Profile</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="../business-page-service.html" data-en="Business Website" data-my="Business Website">Business Website</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="../pos-system-service.html" data-en="POS / Business System" data-my="POS / Business System">POS / Business System</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 data-en="Company" data-my="ကုမ္ပဏီ">Company</h4>
-        <ul>
-          <li><a href="#about" data-en="About" data-my="အကြောင်း">About</a></li>
-          <li><a href="#process" data-en="Process" data-my="လုပ်ငန်းစဉ်">Process</a></li>
-          <li><a href="#technology" data-en="Technology" data-my="နည်းပညာ">Technology</a></li>
-          <li><a href="#faq" data-en="FAQ" data-my="မေးခွန်းများ">FAQ</a></li>
-          <li><a href="#contact" data-en="Contact" data-my="ဆက်သွယ်ရန်">Contact</a></li>
+        <h4 class="text-white text-[13px] uppercase tracking-[.12em] mb-4" data-en="Company" data-my="ကုမ္ပဏီ">Company</h4>
+        <ul class="list-none m-0 p-0">
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#about" data-en="About" data-my="အကြောင်း">About</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#process" data-en="Process" data-my="လုပ်ငန်းစဉ်">Process</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#technology" data-en="Technology" data-my="နည်းပညာ">Technology</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#faq" data-en="FAQ" data-my="မေးခွန်းများ">FAQ</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#contact" data-en="Contact" data-my="ဆက်သွယ်ရန်">Contact</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 data-en="Contact" data-my="ဆက်သွယ်ရန်">Contact</h4>
-        <ul>
-          <li><a href="https://t.me/profilecraft" target="_blank" rel="noopener">Telegram</a></li>
-          <li><a href="mailto:hello@profilecraft.example">hello@profilecraft.example</a></li>
+        <h4 class="text-white text-[13px] uppercase tracking-[.12em] mb-4" data-en="Contact" data-my="ဆက်သွယ်ရန်">Contact</h4>
+        <ul class="list-none m-0 p-0">
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="https://t.me/profilecraft" target="_blank" rel="noopener">Telegram</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="mailto:hello@profilecraft.example">hello@profilecraft.example</a></li>
         </ul>
-        <h4 style="margin-top:var(--s-5)"
-            data-en="Language" data-my="ဘာသာစကား">Language</h4>
-        <ul>
-          <li><a href="#" data-set-lang="en">English</a></li>
-          <li><a href="#" data-set-lang="my">မြန်မာ</a></li>
+        <h4 class="text-white text-[13px] uppercase tracking-[.12em] mt-6 mb-4" data-en="Language" data-my="ဘာသာစကား">Language</h4>
+        <ul class="list-none m-0 p-0">
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#" data-set-lang="en">English</a></li>
+          <li class="mb-2 text-[15px]"><a class="text-[#DCE5F2] hover:text-white transition-colors" href="#" data-set-lang="my">မြန်မာ</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="ftr__bottom">
+    <div class="flex flex-wrap gap-4 justify-between items-center pt-6 text-sm text-[#B8C4D6]">
       <span>© <span id="year">2025</span>
-        <span data-en="Profile Craft. All rights reserved."
-              data-my="Profile Craft။ မူပိုင်ခွင့် အားလုံး လက်ဝယ်ရှိသည်။">Profile Craft. All rights reserved.</span>
+        <span data-en="Profile Craft. All rights reserved." data-my="Profile Craft။ မူပိုင်ခွင့် အားလုံး လက်ဝယ်ရှိသည်။">Profile Craft. All rights reserved.</span>
       </span>
-      <span data-en="Domain &amp; hosting assistance is provided as part of project deployment."
-            data-my="Domain နှင့် hosting အကူအညီကို project deployment ၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် ဆောင်ရွက်ပေးပါသည်။">
+      <span data-en="Domain &amp; hosting assistance is provided as part of project deployment." data-my="Domain နှင့် hosting အကူအညီကို project deployment ၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် ဆောင်ရွက်ပေးပါသည်။">
         Domain &amp; hosting assistance is provided as part of project deployment.
       </span>
     </div>
 
-    <p class="ftr__note"
+    <p class="text-sm text-slate-400 mt-3 max-w-[80ch] leading-[1.75]"
        data-en="Profile Craft is not a domain registrar or hosting provider. Where a project requires a domain or hosting, we assist with selecting, purchasing, configuring and deploying using suitable third-party services."
        data-my="Profile Craft သည် domain registrar သို့မဟုတ် hosting provider မဟုတ်ပါ။ Project တစ်ခုတွင် domain သို့မဟုတ် hosting လိုအပ်ပါက သင့်လျော်သော ပြင်ပ service များကို အသုံးပြု၍ ရွေးချယ်ခြင်း၊ ဝယ်ယူခြင်း၊ configure လုပ်ခြင်းနှင့် deploy လုပ်ခြင်းတို့ကို ကူညီဆောင်ရွက်ပေးပါသည်။">
       Profile Craft is not a domain registrar or hosting provider. Where a project requires a domain or hosting, we assist with selecting, purchasing, configuring and deploying using suitable third-party services.
@@ -1567,13 +1307,13 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
       burger.setAttribute('aria-expanded', String(!open));
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.closest('a') && window.matchMedia('(max-width: 980px)').matches) {
+      if (e.target.closest('a') && window.matchMedia('(max-width: 1024px)').matches) {
         nav.setAttribute('data-open', 'false');
         burger.setAttribute('aria-expanded', 'false');
       }
     });
     window.addEventListener('resize', function () {
-      if (!window.matchMedia('(max-width: 980px)').matches) {
+      if (!window.matchMedia('(max-width: 1024px)').matches) {
         nav.setAttribute('data-open', 'false');
         burger.setAttribute('aria-expanded', 'false');
       }
@@ -1598,6 +1338,207 @@ html[data-lang="my"] .svc-block__lead{line-height:1.85;}
 
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
+})();
+
+
+
+(function () {
+  'use strict';
+
+  /* ===== Tech data (with category) ===== */
+  var TECH_DATA = {
+    html: {
+      title: 'HTML5', cat: 'frontend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+      desc: 'Semantic, accessible markup for every page — profile, business site or internal dashboard. Every project starts with a clean HTML structure.',
+      descMy: 'Page တိုင်းအတွက် semantic, accessible markup — profile၊ business site သို့မဟုတ် internal dashboard။ Project တိုင်း သန့်ရှင်းသော HTML structure ဖြင့် စတင်ပါသည်။',
+      tags: ['Semantic', 'Accessible', 'SEO-friendly']
+    },
+    css: {
+      title: 'CSS3 / Tailwind', cat: 'frontend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+      desc: 'Responsive layouts, design tokens, glassmorphism and smooth motion — built with modern CSS or Tailwind. Mobile-first and accessible.',
+      descMy: 'Responsive layout များ၊ design token များ၊ glassmorphism နှင့် smooth motion — modern CSS သို့မဟုတ် Tailwind ဖြင့် တည်ဆောက်ပါသည်။ Mobile-first နှင့် accessible ဖြစ်သည်။',
+      tags: ['Responsive', 'Design tokens', 'Motion']
+    },
+    js: {
+      title: 'JavaScript', cat: 'frontend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+      desc: 'Interactive UI, language switching, form validation, dynamic content and front-end data handling. Vanilla JS or lightweight libraries where needed.',
+      descMy: 'Interactive UI၊ language switching၊ form validation၊ dynamic content နှင့် front-end data handling။ လိုအပ်ပါက Vanilla JS သို့မဟုတ် lightweight library များ။',
+      tags: ['ES6+', 'DOM', 'Fetch API']
+    },
+    react: {
+      title: 'React', cat: 'frontend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+      desc: 'Component-based UI for dashboards, admin panels and interactive web apps that need complex state.',
+      descMy: 'Dashboard များ၊ admin panel များနှင့် ရှုပ်ထွေးသော state လိုအပ်သည့် interactive web app များအတွက် component-based UI။',
+      tags: ['Components', 'Hooks', 'SPA']
+    },
+    bootstrap: {
+      title: 'Bootstrap', cat: 'frontend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg',
+      desc: 'Rapid UI development for simple business sites when speed matters more than custom design.',
+      descMy: 'Custom design ထက် speed ပိုအရေးကြီးသည့်အခါ ရိုးရှင်းသော business site များအတွက် rapid UI development။',
+      tags: ['Grid', 'Components', 'Fast']
+    },
+    tailwind: {
+      title: 'Tailwind CSS', cat: 'frontend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+      desc: 'Utility-first CSS framework for fast, consistent, responsive interfaces — with design tokens and zero unused CSS in production.',
+      descMy: 'လျင်မြန်ပြီး တစ်သမတ်တည်း ဖြစ်သော responsive interface များအတွက် utility-first CSS framework — design token များနှင့် production တွင် unused CSS မရှိပါ။',
+      tags: ['Utility-first', 'JIT', 'Design tokens']
+    },
+    php: {
+      title: 'PHP', cat: 'backend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg',
+      desc: 'Server-side logic for POS systems, admin panels, authentication and business workflows — paired with a SQL database.',
+      descMy: 'POS system များ၊ admin panel များ၊ authentication နှင့် business workflow များအတွက် server-side logic — SQL database နှင့် တွဲဖက်သည်။',
+      tags: ['Auth', 'REST', 'Sessions']
+    },
+    node: {
+      title: 'Node.js', cat: 'backend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+      desc: 'Lightweight APIs, real-time features and backend services for modern web apps.',
+      descMy: 'Modern web app များအတွက် lightweight API များ၊ real-time feature များနှင့် backend service များ။',
+      tags: ['API', 'Real-time', 'Express']
+    },
+    python: {
+      title: 'Python', cat: 'backend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+      desc: 'Automation scripts, data processing, report generation and small backend services when a project needs them.',
+      descMy: 'Automation script များ၊ data processing၊ report ထုတ်လုပ်ခြင်းနှင့် project လိုအပ်သည့်အခါ အသေးစား backend service များ။',
+      tags: ['Automation', 'Data', 'Scripts']
+    },
+    laravel: {
+      title: 'Laravel', cat: 'backend',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
+      desc: 'Structured PHP framework for larger POS and business management systems with authentication, queues and admin panels.',
+      descMy: 'Authentication၊ queue များနှင့် admin panel များပါဝင်သော ပိုကြီးမားသည့် POS နှင့် business management system များအတွက် ဖွဲ့စည်းထားသော PHP framework။',
+      tags: ['MVC', 'Eloquent', 'Queues']
+    },
+    sql: {
+      title: 'SQL / MySQL', cat: 'database',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+      desc: 'Relational data storage for products, orders, customers, inventory and reports. Proper schema design, indexing and backup planning.',
+      descMy: 'Product များ၊ order များ၊ customer များ၊ inventory နှင့် report များအတွက် relational data storage။ သင့်လျော်သော schema design၊ indexing နှင့် backup အစီအစဉ်။',
+      tags: ['Schema design', 'Indexing', 'Backups']
+    },
+    postgres: {
+      title: 'PostgreSQL', cat: 'database',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+      desc: 'Advanced open-source relational database for complex queries, JSON support and larger business systems.',
+      descMy: 'ရှုပ်ထွေးသော query များ၊ JSON support နှင့် ပိုကြီးမားသော business system များအတွက် advanced open-source relational database။',
+      tags: ['ACID', 'JSON', 'Extensible']
+    },
+    sqlite: {
+      title: 'SQLite', cat: 'database',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg',
+      desc: 'Lightweight file-based database — perfect for small local apps, prototypes and offline-first tools.',
+      descMy: 'အသေးစား local app များ၊ prototype များနှင့် offline-first tool များအတွက် သင့်လျော်သော lightweight file-based database။',
+      tags: ['File-based', 'Zero-config', 'Local']
+    },
+    firebase: {
+      title: 'Firebase', cat: 'database',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg',
+      desc: 'Cloud-hosted data, authentication and real-time sync — good for small apps that need quick cloud storage without managing a server.',
+      descMy: 'Cloud-hosted data၊ authentication နှင့် real-time sync — server ကို manage မလုပ်ဘဲ လျင်မြန်သော cloud storage လိုအပ်သည့် အသေးစား app များအတွက် ကောင်းသည်။',
+      tags: ['Realtime', 'Auth', 'Cloud']
+    },
+    github: {
+      title: 'GitHub Pages', cat: 'hosting',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
+      desc: 'Free static hosting for profiles and simple business websites — perfect for budget deployments.',
+      descMy: 'Profile များနှင့် ရိုးရှင်းသော business website များအတွက် အခမဲ့ static hosting — budget deployment များအတွက် အကောင်းဆုံး။',
+      tags: ['Free hosting', 'Static', 'Git']
+    },
+    cloudflare: {
+      title: 'Cloudflare', cat: 'hosting',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg',
+      desc: 'CDN, SSL, DNS and edge caching. We help pick the right deployment for your budget — free or paid.',
+      descMy: 'CDN၊ SSL၊ DNS နှင့် edge caching။ သင့် budget အတွက် သင့်လျော်သော deployment ကို ရွေးချယ်ရန် ကူညီပါသည် — free သို့မဟုတ် paid။',
+      tags: ['CDN', 'SSL', 'DNS']
+    },
+    vercel: {
+      title: 'Vercel', cat: 'hosting',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
+      desc: 'Frontend deployment platform with automatic previews and serverless functions — great for React and Next.js projects.',
+      descMy: 'Automatic preview များနှင့် serverless function များပါဝင်သော frontend deployment platform — React နှင့် Next.js project များအတွက် ကောင်းသည်။',
+      tags: ['Preview', 'Serverless', 'CI/CD']
+    },
+    paid: {
+      title: 'Paid Hosting', cat: 'hosting',
+      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg',
+      desc: 'VPS, shared hosting or dedicated server with SQL database — required for POS and business management systems.',
+      descMy: 'SQL database ပါဝင်သော VPS၊ shared hosting သို့မဟုတ် dedicated server — POS နှင့် business management system များအတွက် လိုအပ်သည်။',
+      tags: ['VPS', 'Server', 'Database']
+    }
+  };
+
+  var grid = document.getElementById('techGrid');
+  var detail = document.getElementById('techDetail');
+  if (!grid || !detail) return;
+
+  var CAT_COLOR = {
+    frontend: { bg: '#1D4ED8', ring: '#EFF6FF', text: '#143A9E', chipBg: 'rgba(29,78,216,.08)', chipBorder: 'rgba(29,78,216,.15)' },
+    backend:  { bg: '#B45309', ring: '#FEF3C7', text: '#92400E', chipBg: 'rgba(180,83,9,.08)',  chipBorder: 'rgba(180,83,9,.15)' },
+    database: { bg: '#0E9F6E', ring: '#ECFDF5', text: '#065F46', chipBg: 'rgba(14,159,110,.08)', chipBorder: 'rgba(14,159,110,.15)' },
+    hosting:  { bg: '#334155', ring: '#F1F5F9', text: '#1E293B', chipBg: 'rgba(51,65,85,.08)',  chipBorder: 'rgba(51,65,85,.15)' }
+  };
+
+  function renderDetail(key) {
+    var d = TECH_DATA[key];
+    if (!d) return;
+    var isMy = document.documentElement.getAttribute('data-lang') === 'my';
+    var c = CAT_COLOR[d.cat] || CAT_COLOR.frontend;
+    detail.innerHTML =
+      '<div class="flex items-start gap-5 max-sm:flex-col">' +
+        '<span class="w-14 h-14 rounded-xl grid place-items-center shrink-0" style="background:' + c.bg + '">' +
+          '<img src="' + d.icon + '" alt="" class="w-7 h-7 object-contain" style="filter:brightness(0) invert(1)">' +
+        '</span>' +
+        '<div class="min-w-0">' +
+          '<h3 class="text-xl font-bold text-ink mb-2">' + d.title + '</h3>' +
+          '<p class="text-body leading-[1.7] m-0 mb-4">' + (isMy ? d.descMy : d.desc) + '</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            d.tags.map(function (t) {
+              return '<span class="text-[13px] font-semibold rounded-md px-2.5 py-1" style="color:' + c.text + ';background:' + c.chipBg + ';border:1px solid ' + c.chipBorder + '">' + t + '</span>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function activate(card) {
+    var cards = grid.querySelectorAll('.tech-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove('is-active');
+      cards[i].setAttribute('aria-selected', 'false');
+    }
+    card.classList.add('is-active');
+    card.setAttribute('aria-selected', 'true');
+    renderDetail(card.getAttribute('data-tech'));
+  }
+
+  grid.addEventListener('click', function (e) {
+    var card = e.target.closest('.tech-card');
+    if (card) activate(card);
+  });
+
+  grid.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      var card = e.target.closest('.tech-card');
+      if (card) { e.preventDefault(); activate(card); }
+    }
+  });
+
+  var first = grid.querySelector('.tech-card');
+  if (first) activate(first);
+
+  var langObserver = new MutationObserver(function () {
+    var active = grid.querySelector('.tech-card.is-active');
+    if (active) renderDetail(active.getAttribute('data-tech'));
+  });
+  langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 })();
 </script>
 </body>
